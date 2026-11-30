@@ -11,7 +11,23 @@
   "counsellingLink": "Explore counselling",
   "trainingEyebrow": "Training & Coaching",
   "trainingHeading": "Help managers act early",
+  "trainingOutcomesTitle": "What managers walk away with",
+  "trainingOutcomes": [
+    {
+      "text": "Spot the early signs that someone is struggling"
+    },
+    {
+      "text": "Know what to say, and what not to say"
+    },
+    {
+      "text": "Respond safely if someone is in crisis"
+    },
+    {
+      "text": "Point people to the right support, inside and outside work"
+    }
+  ],
   "trainingLink": "See courses",
+  "moreEyebrow": "More from KMW",
   "podcastHeading": "The Podcast",
   "podcastText": "Honest conversations about mental health on Spotify and YouTube.",
   "podcastImage": "",

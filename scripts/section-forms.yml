@@ -104,8 +104,27 @@ sections:
         label: Training tile — text (optional)
         description: Leave empty to use the intro from the Training & Coaching page. The course boxes come from that page's cards.
         type: text
+      - name: trainingOutcomesTitle
+        label: Training tile — list heading
+        description: Above the short list of what managers walk away with. Leave the list empty to hide it.
+        type: string
+      - name: trainingOutcomes
+        label: Training tile — what managers walk away with
+        description: One short line each, shown with a tick. Drag to reorder.
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{text}'
+        fields:
+          - name: text
+            label: Text
+            type: string
       - name: trainingLink
         label: Training tile — link text
+        type: string
+      - name: moreEyebrow
+        label: Small heading above the Podcast, Leaflets and Team tiles
         type: string
       - name: podcastHeading
         label: Podcast tile — heading
