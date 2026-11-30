@@ -18,5 +18,8 @@
       "image": "/images/WhatsApp Image 2026-09-16 at 20.50.31.jpeg"
     }
   ],
-  "ctaButtonIcon": "mail"
+  "ctaButtonIcon": "message-circle",
+  "ctaHeading": "Want to chat to us about training?",
+  "ctaText": "Tell us a little about your team and what you're looking for, and we'll get back to you.",
+  "ctaButtonLabel": "Contact Us"
 }
