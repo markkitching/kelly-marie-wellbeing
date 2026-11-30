@@ -85,6 +85,16 @@ homePage: true
             {%- for item in homeTiles.training.items %}<li><strong>{{ item.title }}</strong>{% if item.summary %}<span>{{ item.summary }}</span>{% endif %}</li>{% endfor %}
           </ul>
           {%- endif %}
+          {%- set outcomes = [] -%}
+          {%- for o in home.trainingOutcomes or [] %}{% if o.text %}{% set pushed = outcomes.push(o.text) %}{% endif %}{% endfor %}
+          {%- if outcomes.length %}
+          <div class="tile-outcomes">
+            {%- if home.trainingOutcomesTitle %}<p class="tile-outcomes-title">{{ home.trainingOutcomesTitle }}</p>{% endif %}
+            <ol>
+              {%- for text in outcomes %}<li><i data-lucide="check" aria-hidden="true"></i>{{ text }}</li>{% endfor %}
+            </ol>
+          </div>
+          {%- endif %}
           <span class="go"><span><i data-lucide="arrow-right" class="w-4 h-4"></i></span>{{ home.trainingLink or "Find out more" }}</span>
         </a>
         {%- endif %}
@@ -121,37 +131,6 @@ homePage: true
       </div>
       {%- endif %}
 
-      {%- if homeTiles.smallCount %}
-      <div class="tile-row small">
-        {%- if homeTiles.podcast %}
-        <a class="tile tile-pod" href="{{ homeTiles.podcast.href }}">
-          {%- if homeTiles.podcast.image %}<img src="{{ homeTiles.podcast.image }}" alt="" />{% endif %}
-          <h3>{{ home.podcastHeading }}</h3>
-          {%- if home.podcastText %}<p>{{ home.podcastText | lines }}</p>{% endif %}
-          <span class="go"><span><i data-lucide="arrow-right" class="w-4 h-4"></i></span>{{ home.podcastLink or "Find out more" }}</span>
-        </a>
-        {%- endif %}
-        {%- if homeTiles.shop %}
-        <a class="tile tile-shop" href="{{ homeTiles.shop.href }}">
-          {%- if homeTiles.shop.image %}<img src="{{ homeTiles.shop.image }}" alt="" />{% endif %}
-          <h3>{{ home.shopHeading }}</h3>
-          {%- if home.shopText %}<p>{{ home.shopText | lines }}</p>{% endif %}
-          <span class="go"><span><i data-lucide="arrow-right" class="w-4 h-4"></i></span>{{ home.shopLink or "Find out more" }}</span>
-        </a>
-        {%- endif %}
-        {%- if homeTiles.team %}
-        <a class="tile tile-team" href="{{ homeTiles.team.href }}">
-          {%- if homeTiles.team.faces.length %}
-          <div class="tile-faces">{% for person in homeTiles.team.faces %}<img src="{{ person.image }}" alt="" />{% endfor %}</div>
-          {%- endif %}
-          <h3>{{ home.teamHeading }}</h3>
-          {%- if home.teamText %}<p>{{ home.teamText | lines }}</p>{% endif %}
-          <span class="go"><span><i data-lucide="arrow-right" class="w-4 h-4"></i></span>{{ home.teamLink or "Find out more" }}</span>
-        </a>
-        {%- endif %}
-      </div>
-      {%- endif %}
-
       {%- if home.calculatorButton %}
       <a class="home-calc" href="{{ links.calculator }}">
         <span class="ico"><i data-lucide="calculator" class="w-6 h-6"></i></span>
@@ -162,6 +141,39 @@ homePage: true
         <span class="home-btn home-btn-dark">{{ home.calculatorButton }} <i data-lucide="arrow-right" class="w-4 h-4"></i></span>
       </a>
       {%- endif %}
+
+      {%- if homeTiles.smallCount %}
+      {%- if home.moreEyebrow %}<p class="home-kicker home-more">{{ home.moreEyebrow }}</p>{% endif %}
+      <div class="tile-row small">
+        {%- if homeTiles.podcast %}
+        <a class="tile tile-pod" href="{{ homeTiles.podcast.href }}">
+          {%- if homeTiles.podcast.image %}<div class="tile-pic"><img src="{{ homeTiles.podcast.image }}" alt="" /></div>{% endif %}
+          <h3>{{ home.podcastHeading }}</h3>
+          {%- if home.podcastText %}<p>{{ home.podcastText | lines }}</p>{% endif %}
+          <span class="go"><span><i data-lucide="arrow-right" class="w-4 h-4"></i></span>{{ home.podcastLink or "Find out more" }}</span>
+        </a>
+        {%- endif %}
+        {%- if homeTiles.shop %}
+        <a class="tile tile-shop" href="{{ homeTiles.shop.href }}">
+          {%- if homeTiles.shop.image %}<div class="tile-pic"><img src="{{ homeTiles.shop.image }}" alt="" /></div>{% endif %}
+          <h3>{{ home.shopHeading }}</h3>
+          {%- if home.shopText %}<p>{{ home.shopText | lines }}</p>{% endif %}
+          <span class="go"><span><i data-lucide="arrow-right" class="w-4 h-4"></i></span>{{ home.shopLink or "Find out more" }}</span>
+        </a>
+        {%- endif %}
+        {%- if homeTiles.team %}
+        <a class="tile tile-team" href="{{ homeTiles.team.href }}">
+          {%- if homeTiles.team.faces.length %}
+          <div class="tile-pic tile-faces">{% for person in homeTiles.team.faces %}<img src="{{ person.image }}" alt="" />{% endfor %}</div>
+          {%- endif %}
+          <h3>{{ home.teamHeading }}</h3>
+          {%- if home.teamText %}<p>{{ home.teamText | lines }}</p>{% endif %}
+          <span class="go"><span><i data-lucide="arrow-right" class="w-4 h-4"></i></span>{{ home.teamLink or "Find out more" }}</span>
+        </a>
+        {%- endif %}
+      </div>
+      {%- endif %}
+
     </div>
   </section>
 {%- endif %}

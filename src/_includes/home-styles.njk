@@ -42,11 +42,12 @@
   @media (prefers-reduced-motion: reduce) { .home-seal svg { animation: none; } }
 
   /* ── Tiles ── */
-  .home-tiles { padding: 16px 0 96px; }
+  .home-tiles { padding: 16px 0 56px; }
   .home-title { text-align: center; margin-bottom: 44px; }
   .home-title h2 { font-family: 'Playfair Display', Georgia, serif; color: var(--dark); font-size: clamp(32px, 4vw, 48px); line-height: 1.15; margin-top: 10px; }
   .home-title h2 em { color: var(--accent-text); }
   .tile-row { display: flex; gap: 18px; margin-bottom: 18px; }
+  .tile-row.small { margin-bottom: 0; }
   .tile { flex: 1 1 0; min-width: 0; border-radius: 28px; padding: 32px; position: relative; overflow: hidden; display: flex; flex-direction: column; transition: transform 0.25s ease; }
   .tile:hover { transform: translateY(-3px); }
   @media (prefers-reduced-motion: reduce) { .tile { transition: none; } .tile:hover { transform: none; } }
@@ -57,9 +58,11 @@
   /* Training is the wide tile in the top row; Counselling sits beside it, with its picture
      as a shorter arch above the text. */
   .tile-couns { background: #fff; }
-  .tile-couns .tile-media { width: 100%; max-width: 360px; height: 190px; margin-bottom: 22px; border-radius: 999px 999px 20px 20px; overflow: hidden; flex-shrink: 0; }
+  .tile-couns .tile-media { width: 150px; height: 120px; margin-bottom: 22px; border-radius: 999px 999px 18px 18px; overflow: hidden; flex-shrink: 0; }
   .tile-couns .tile-media img, .tile-couns .tile-media svg { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .tile-train { flex: 2 1 0; background: var(--dark); min-height: 420px; }
+  .tile-train { flex: 2 1 0; background: var(--dark); }
+  /* The link sits a set distance below the content rather than at the foot of the card. */
+  .tile-train .go { margin-top: 0; padding-top: 30px; }
   .tile-train h3 { color: #fff; }
   .tile-train .home-kicker { color: var(--accent-on-dark); }
   .tile-train .go { color: #fff; }
@@ -71,21 +74,29 @@
   .tile-train li { padding: 16px; background: rgba(255, 255, 255, 0.08); border-radius: 16px; }
   .tile-train li strong { display: block; color: #fff; font-size: 15px; font-weight: 600; line-height: 1.35; }
   .tile-train li span { display: block; color: rgba(255, 255, 255, 0.82); font-size: 13.5px; line-height: 1.5; margin-top: 6px; }
-  .tile-pod { background: var(--cream); }
-  .tile-pod img { width: 112px; height: 112px; border-radius: 22px; margin-bottom: 18px; object-fit: cover; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08); }
-  .tile-shop { background: #fff; }
-  .tile-shop img { width: 100%; height: 120px; object-fit: cover; border-radius: 18px; margin-bottom: 18px; }
-  .tile-team { background: var(--tint-soft); }
-  .tile-faces { display: flex; margin-bottom: 18px; }
-  .tile-faces img { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; object-position: top; border: 3px solid var(--tint-soft); }
+  /* "What managers walk away with": plain lines with ticks, not boxes like the courses. */
+  .tile-outcomes { position: relative; margin-top: 28px; }
+  .tile-outcomes-title { font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-on-dark); }
+  .tile-train .tile-outcomes ol { list-style: none; padding: 0; margin: 14px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 28px; }
+  .tile-train .tile-outcomes li { padding: 0; background: none; border-radius: 0; display: flex; align-items: flex-start; gap: 10px; color: #fff; font-size: 15px; line-height: 1.5; }
+  .tile-outcomes li svg { width: 18px; height: 18px; flex-shrink: 0; margin-top: 2px; color: var(--accent-on-dark); }
+  /* The three smaller tiles match: white, with a picture box of the same height so
+     their headings line up. The podcast artwork sits on a soft blue so its bright
+     colours don't clash with the scheme; the artwork itself isn't changed. */
+  .home-more { display: block; text-align: center; margin: 44px 0 18px; }
+  .tile-pod, .tile-shop, .tile-team { background: #fff; }
+  .tile-pic { height: 120px; border-radius: 18px; background: var(--tint-soft); margin-bottom: 20px; display: flex; align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0; }
+  .tile-pod .tile-pic img { width: 84px; height: 84px; border-radius: 18px; object-fit: cover; border: 4px solid #fff; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08); }
+  .tile-shop .tile-pic img { width: 100%; height: 100%; object-fit: cover; }
+  .tile-faces img { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; object-position: top; border: 3px solid #fff; }
   .tile-faces img + img { margin-left: -14px; }
-  .home-calc { display: flex; align-items: center; gap: 24px; background: #fff; border-radius: 28px; padding: 28px 32px; transition: transform 0.25s ease; }
+  .home-calc { display: flex; align-items: center; gap: 28px; background: #fff; border-radius: 28px; padding: 36px 40px; transition: transform 0.25s ease; }
   .home-calc:hover { transform: translateY(-3px); }
   @media (prefers-reduced-motion: reduce) { .home-calc { transition: none; } .home-calc:hover { transform: none; } }
   .home-calc .ico { width: 56px; height: 56px; border-radius: 18px; background: var(--cream); color: var(--dark); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
   .home-calc .txt { flex: 1; }
-  .home-calc h3 { font-family: 'Playfair Display', Georgia, serif; color: var(--dark); font-size: 24px; line-height: 1.25; margin-bottom: 4px; }
-  .home-calc p { color: #4b5563; font-size: 15px; }
+  .home-calc h3 { font-family: 'Playfair Display', Georgia, serif; color: var(--dark); font-size: 28px; line-height: 1.25; margin-bottom: 6px; }
+  .home-calc p { color: #4b5563; font-size: 16px; }
 
   /* ── Closing card ── */
   .home-cta { padding: 0 0 96px; }
@@ -112,7 +123,9 @@
     .tile-row.small { flex-direction: column; }
     .tile-row.small .tile { flex: none; }
     .tile { padding: 28px; }
-    .tile-train { min-height: 0; }
+    .tile-train .tile-outcomes ol { grid-template-columns: 1fr; }
+    .home-calc { padding: 28px; }
+    .home-calc h3 { font-size: 24px; }
     .home-calc { flex-direction: column; align-items: flex-start; }
     .home-cta-card { flex-direction: column; align-items: flex-start; padding: 48px 28px; border-radius: 28px; }
   }
