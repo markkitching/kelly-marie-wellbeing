@@ -26,6 +26,7 @@ on:
 
 permissions:
   contents: write
+  issues: write     # to raise (and later close) the "sync stopped" alert below
 
 # Never let two syncs race each other onto main.
 concurrency:
@@ -73,3 +74,48 @@ jobs:
           git add $FILES
           git commit -m "Sync podcast episodes"
           git push
+
+      # If the sync still fails after its retries, open an issue assigned to Mark and Ella.
+      # GitHub emails assignees, so this is the plain-English email. A second failure while
+      # one is open adds a comment instead of a second email thread, and the issue closes
+      # itself the next time a run succeeds.
+      - name: Tell Mark and Ella if it failed
+        if: failure()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          gh label create podcast-sync-failed --color d93f0b \
+            --description "The daily podcast sync has stopped working" 2>/dev/null || true
+          EXISTING=$(gh issue list --label podcast-sync-failed --state open --json number --jq '.[0].number // empty')
+          if [ -n "$EXISTING" ]; then
+            gh issue comment "$EXISTING" --body "It failed again on $(date -u '+%d %b %Y'). Details: $RUN_URL"
+            exit 0
+          fi
+          cat > body.md <<EOF
+          Hi both,
+
+          The daily check for new podcast episodes on the website didn't work this time. Most often that means YouTube couldn't be reached, even after several tries.
+
+          **Does the website still work?** Yes. Nothing on the live site has changed or broken. The podcast page just won't show any brand new episodes until this is sorted.
+
+          **Do you need to do anything?** Usually no. This is normally a short glitch and the next daily check (around 6am) fixes it by itself. When that happens, this message closes automatically.
+
+          **If it is still open in 2 or 3 days,** something has changed on the YouTube side and it needs a proper look. Tell Mark.
+
+          **To try again now:** go to the Actions tab on GitHub, choose "Sync podcast episodes", then "Run workflow".
+
+          Technical details, only if needed: $RUN_URL
+          EOF
+          gh issue create --title "Podcast episodes didn't update today" \
+            --body-file body.md --label podcast-sync-failed \
+            --assignee markkitching --assignee ellalkitch
+
+      - name: Close the alert once it works again
+        if: success()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          for N in $(gh issue list --label podcast-sync-failed --state open --json number --jq '.[].number'); do
+            gh issue close "$N" --comment "Podcast sync is working again, so nothing more to do."
+          done

@@ -194,6 +194,32 @@ function extractChannelId(html) {
   return "";
 }
 
+// One dropped connection shouldn't fail the whole run. Network errors and temporary
+// server errors (429, 5xx) are tried again after a short wait; anything else, such as a
+// 404, comes straight back so the caller can deal with it as before.
+const RETRY_WAITS_MS = [5000, 15000, 30000];
+async function fetchWithRetry(url, options) {
+  for (let attempt = 0; ; attempt++) {
+    const last = attempt >= RETRY_WAITS_MS.length;
+    let reason;
+    try {
+      const response = await fetch(url, options);
+      if (response.status !== 429 && response.status < 500) return response;
+      if (last) return response;
+      reason = `status ${response.status}`;
+    } catch (error) {
+      if (last) {
+        const cause = error.cause && (error.cause.code || error.cause.message);
+        throw new Error(`${error.message}${cause ? ` (${cause})` : ""}, still failing after ${attempt + 1} tries`);
+      }
+      reason = error.cause?.code || error.message;
+    }
+    const wait = RETRY_WAITS_MS[attempt];
+    console.warn(`request failed (${reason}), trying again in ${wait / 1000}s`);
+    await new Promise((resolve) => setTimeout(resolve, wait));
+  }
+}
+
 function channelUrlFor(channel) {
   const value = String(channel || "").trim();
   if (/^https?:\/\//.test(value)) return value;
@@ -207,7 +233,7 @@ async function resolveChannelId(channel = CHANNEL) {
   if (!value) throw new Error("No channel set. Put the @handle or UC… id in YOUTUBE_CHANNEL.");
 
   const url = channelUrlFor(value);
-  const response = await fetch(url, {
+  const response = await fetchWithRetry(url, {
     // Without a browser-ish agent YouTube sometimes serves a consent interstitial.
     headers: { "User-Agent": "Mozilla/5.0 (compatible; kelly-marie-site-sync/1.0)", "Accept-Language": "en-GB,en" },
   });
@@ -267,7 +293,7 @@ function parseYouTubeFeed(xml) {
 
 async function fetchYouTubeFeed() {
   const channelId = await resolveChannelId();
-  const feed = (query) => fetch(`https://www.youtube.com/feeds/videos.xml?${query}`);
+  const feed = (query) => fetchWithRetry(`https://www.youtube.com/feeds/videos.xml?${query}`);
 
   let response = await feed(`playlist_id=${encodeURIComponent(longFormPlaylist(channelId))}`);
   if (response.status === 404) {
@@ -294,7 +320,7 @@ async function fetchYouTubeApi() {
   while (episodes.length < LIMIT) {
     const listUrl = `https://www.googleapis.com/youtube/v3/playlistItems?part=snippet&playlistId=${uploads}` +
       `&maxResults=${Math.min(50, LIMIT - episodes.length)}&key=${key}` + (pageToken ? `&pageToken=${pageToken}` : "");
-    const listResponse = await fetch(listUrl);
+    const listResponse = await fetchWithRetry(listUrl);
     if (listResponse.status === 404) throw new Error(`YouTube has no long-form uploads playlist (${uploads}) for this channel. Use --source youtube-rss, which can filter Shorts without it.`);
     if (!listResponse.ok) throw new Error(`YouTube returned ${listResponse.status} listing uploads. Check YOUTUBE_API_KEY and that the YouTube Data API v3 is enabled.`);
     const body = await listResponse.json();
@@ -362,7 +388,7 @@ function newlyRemoved(ledger, episodes, removed, idOf, field) {
 // ── Talking to Spotify ───────────────────────────────────────────────────────
 
 async function getToken(id, secret) {
-  const response = await fetch("https://accounts.spotify.com/api/token", {
+  const response = await fetchWithRetry("https://accounts.spotify.com/api/token", {
     method: "POST",
     headers: {
       Authorization: "Basic " + Buffer.from(`${id}:${secret}`).toString("base64"),
@@ -378,7 +404,7 @@ async function getToken(id, secret) {
 
 async function fetchEpisodes(token) {
   const url = `https://api.spotify.com/v1/shows/${SHOW_ID}/episodes?market=${MARKET}&limit=${LIMIT}`;
-  const response = await fetch(url, { headers: { Authorization: `Bearer ${token}` } });
+  const response = await fetchWithRetry(url, { headers: { Authorization: `Bearer ${token}` } });
   if (response.status === 404) {
     throw new Error(`Spotify has no show ${SHOW_ID} in market ${MARKET}. Check SPOTIFY_SHOW_ID, and that the show is published in that market.`);
   }
@@ -482,7 +508,7 @@ async function main() {
 }
 
 // Exported so the merge rules can be tested without touching the network.
-module.exports = { merge, shape, shapeYouTube, parseYouTubeFeed, unescapeXml, longFormPlaylist,
+module.exports = { fetchWithRetry, merge, shape, shapeYouTube, parseYouTubeFeed, unescapeXml, longFormPlaylist,
                    takeRestored, newlyRemoved, readLedger,
                    extractChannelId, channelUrlFor,
                    spotifyId, youtubeId, shorten, formatDate, formatDuration };
