@@ -1,0 +1,7 @@
+# Cloudflare Pages redirects (https://developers.cloudflare.com/pages/configuration/redirects/).
+# KEEP: Google Search Console's verification file must be served at exactly
+# /google53e3532aec3175ff.html with no redirect, but Cloudflare Pages normally redirects
+# "x.html" to "x". This rule serves the file at its .html address instead (200, not a
+# redirect). The file itself is static/google53e3532aec3175ff.html. Removing either
+# un-verifies the site in Search Console.
+/google53e3532aec3175ff.html /google53e3532aec3175ff 200

@@ -24,6 +24,11 @@ module.exports = function (eleventyConfig) {
   // adds its managed rules on the live site) and _headers (Cloudflare Pages headers).
   eleventyConfig.addPassthroughCopy({ "src/robots.txt": "robots.txt" });
   eleventyConfig.addPassthroughCopy({ "src/_headers": "_headers" });
+  eleventyConfig.addPassthroughCopy({ "src/_redirects": "_redirects" });
+  // KEEP: Google Search Console's verification file, copied byte for byte to the site's
+  // root (it lives outside src/ so it's never treated as a page or put in the sitemap).
+  // See the note in src/_redirects. Deleting it un-verifies the site in Search Console.
+  eleventyConfig.addPassthroughCopy({ "static/google53e3532aec3175ff.html": "google53e3532aec3175ff.html" });
 
   // Renders a multi-line CMS field with its line breaks intact.
   //
