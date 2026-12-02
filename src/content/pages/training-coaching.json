@@ -15,12 +15,14 @@
     {
       "icon": "presentation",
       "title": "Wellbeing Services Training",
-      "description": "Foundational training for whole organisations and teams. We cover what good wellbeing services look like, and how to understand what your staff need and encourage them to use the support available."
+      "description": "Foundational training for whole organisations and teams. We cover what good wellbeing services look like, and how to understand what your staff need and encourage them to use the support available.",
+      "homeSummary": "For whole organisations and teams."
     },
     {
       "icon": "message-circle",
       "title": "Reflective Practice & Coaching",
-      "description": "A regular, facilitated session where teams or individuals can drop in for advice or talk through something difficult. It works well as a follow-up to other training, too."
+      "description": "A regular, facilitated session where teams or individuals can drop in for advice or talk through something difficult. It works well as a follow-up to other training, too.",
+      "homeSummary": "Regular drop-in sessions for advice, or to talk something through."
     }
   ],
   "checklistTitle": "Sessions Can Cover",

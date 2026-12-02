@@ -123,7 +123,7 @@ module.exports = () => {
       // Optional blocks, rendered in a fixed order by page-body.njk. Each carries an
       // optional heading of its own; left blank, the block simply has no heading.
       cardsTitle: clean(raw.cardsTitle),
-      cards: rows(raw.cards, "title", ["icon", "title", "description", "meta"]),
+      cards: rows(raw.cards, "title", ["icon", "title", "description", "meta", "homeSummary"]),
       checklistTitle: clean(raw.checklistTitle),
       checklistItems: rows(raw.checklistItems, "text", ["text"]),
       linksTitle: clean(raw.linksTitle),
