@@ -131,6 +131,7 @@ module.exports = () => {
       episodesTitle: clean(raw.episodesTitle),
       // Shown in place of a video for episodes that are audio only.
       audioArtwork: clean(raw.audioArtwork),
+      audioArtworkAlt: clean(raw.audioArtworkAlt),
       // Every episode on the list is on the page, up to EPISODE_LIMIT. Taking one off
       // means deleting it, which moves it to the page's archive.
       episodes: rows(raw.episodes, "title",

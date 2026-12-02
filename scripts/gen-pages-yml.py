@@ -118,7 +118,9 @@ def build(slug, title):
     if "episodes" in blocks:
         body += f("episodesTitle", "Episodes — section heading (optional)", "string")
         body += f("audioArtwork", "Artwork for audio-only episodes", "image",
-                  )
+                  extra="        description: The podcast logo, shown where a video still would be. Use a wide (16:9) version. Also used on the homepage's Podcast tile if that tile has no picture of its own.\n")
+        body += f("audioArtworkAlt", "Artwork description", "string",
+                  extra="        description: Read aloud to people using screen readers, e.g. The Kelly Marie Podcast logo.\n")
         body += listblock("episodes", "Episodes",
             "Drag to reorder — newest first is usual. An episode with no title is not shown.",
             sub("number", "Episode number (optional)", "string")

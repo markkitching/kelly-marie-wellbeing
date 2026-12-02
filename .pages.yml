@@ -1307,6 +1307,11 @@ content:
       - name: audioArtwork
         label: Artwork for audio-only episodes
         type: image
+        description: The podcast logo, shown where a video still would be. Use a wide (16:9) version. Also used on the homepage's Podcast tile if that tile has no picture of its own.
+      - name: audioArtworkAlt
+        label: Artwork description
+        type: string
+        description: Read aloud to people using screen readers, e.g. The Kelly Marie Podcast logo.
       - name: episodes
         label: Episodes
         description: Drag to reorder — newest first is usual. An episode with no title is not shown.

@@ -191,8 +191,8 @@
     .yt-facade:focus-visible { outline: 3px solid {{ colors.accent }}; outline-offset: -3px; }
     .yt-frame { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; }
 
-    /* Audio-only episode — the show artwork where the video still would be. It is
-       square, so it is cropped from the centre, where the title sits. */
+    /* Audio-only episode — the show artwork where the video still would be. Best
+       uploaded at 16:9; any other shape is cropped from the centre. */
     .episode-art {
       display: block; aspect-ratio: 16 / 9; overflow: hidden;
       background: {{ colors.light }};
