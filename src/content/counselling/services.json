@@ -1,7 +1,7 @@
 {
   "eyebrow": "Clinical Services",
   "heading": "How I Can Help",
-  "intro": "I want more people to have access to good mental health support, starting with the individuals and organisations I work with. In therapy, we'll work out practical steps you can keep up.",
+  "intro": "I want more people to have access to good mental health support, starting with the organisations and staff I work with. In sessions, staff work out practical steps they can keep up.",
   "cards": [
     {
       "icon": "briefcase",
@@ -16,7 +16,7 @@
     {
       "icon": "monitor",
       "title": "Remote Sessions",
-      "description": "Therapy by private video or phone call, so you can fit sessions around work and home. Everything I offer is available remotely, with the same quality of care."
+      "description": "Therapy by private video or phone call, so staff can fit sessions around work and home. Everything I offer is available remotely, with the same quality of care."
     }
   ]
 }
