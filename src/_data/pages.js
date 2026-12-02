@@ -86,6 +86,7 @@ module.exports = () => {
       eyebrow: clean(raw.eyebrow),
       heading: clean(raw.heading),
       intro: clean(raw.intro),
+      proofLine: clean(raw.proofLine),
       body: clean(raw.body),
       image: clean(raw.image),
       // Where the main text sits relative to the blocks below it.

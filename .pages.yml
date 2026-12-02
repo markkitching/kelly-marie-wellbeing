@@ -984,6 +984,10 @@ content:
       - name: intro
         label: Intro paragraph (shown slightly larger)
         type: text
+      - name: proofLine
+        label: Credibility line (optional)
+        type: string
+        description: A short, small badge under the intro paragraph, e.g. who delivers the work. Leave empty to hide it.
       - name: body
         label: Main text (press Enter for new lines)
         type: text
@@ -1183,6 +1187,10 @@ content:
       - name: intro
         label: Intro paragraph (shown slightly larger)
         type: text
+      - name: proofLine
+        label: Credibility line (optional)
+        type: string
+        description: A short, small badge under the intro paragraph, e.g. who delivers the work. Leave empty to hide it.
       - name: body
         label: Main text (press Enter for new lines)
         type: text
@@ -1406,6 +1414,10 @@ content:
       - name: intro
         label: Intro paragraph (shown slightly larger)
         type: text
+      - name: proofLine
+        label: Credibility line (optional)
+        type: string
+        description: A short, small badge under the intro paragraph, e.g. who delivers the work. Leave empty to hide it.
       - name: body
         label: Main text (press Enter for new lines)
         type: text
