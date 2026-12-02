@@ -5,6 +5,7 @@ const FILE = path.join(__dirname, "..", "content", "shop.json");
 const LINKS = require("./links.js")();
 const CONTACT_URL = LINKS.contact;
 const SHOP_URL = LINKS.site + "/shop/";
+const { businessName, absolute } = require("../lib/business.js");
 
 // The Shop page (src/shop.njk): printed mental health sheets, ordered by enquiry. There is
 // no basket or checkout; the one button goes to the contact form, and its text and link
@@ -24,16 +25,6 @@ const rows = (raw, required, keys) =>
     .map((row) => Object.fromEntries(keys.map((key) => [key, clean((row || {})[key])])))
     .filter((row) => row[required]);
 
-// The business name, as the site header shows it (Header in the CMS).
-function brandName() {
-  try {
-    const header = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "content", "header.json"), "utf8")) || {};
-    return [clean(header.logoLine1), clean(header.logoLine2)].filter(Boolean).join(" ") || "Kelly Marie Wellbeing";
-  } catch {
-    return "Kelly Marie Wellbeing";
-  }
-}
-
 // Product structured data for Google and AI search tools (printed in src/shop.njk): one
 // product, with an offer per pricing pack, so a price or pack size changed in the CMS
 // changes it too. Null without a product name or any packs.
@@ -41,14 +32,14 @@ function productSchema(raw, packs) {
   const name = clean(raw.productName);
   if (!name || !packs.length) return null;
   const delivery = num(raw.deliveryPrice) ?? 0;
-  const image = clean(raw.image1);
+  const image = absolute(clean(raw.image1));
   return {
     "@context": "https://schema.org",
     "@type": "Product",
     name,
     ...(clean(raw.productDescription) && { description: clean(raw.productDescription) }),
-    ...(image && { image: /^https?:\/\//.test(image) ? image : LINKS.site + image }),
-    brand: { "@type": "Brand", name: brandName() },
+    ...(image && { image }),
+    brand: { "@type": "Brand", name: businessName() },
     url: SHOP_URL,
     offers: packs.map((pack) => ({
       "@type": "Offer",

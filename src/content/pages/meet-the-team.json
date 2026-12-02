@@ -1,7 +1,7 @@
 {
   "eyebrow": "The Practice",
   "heading": "Meet the Team",
-  "intro": "We're a small, specialist team, so the people you speak to are the people who deliver your training. Our psychotherapist is BACP-registered, and our training lead has frontline experience in mental health support. Together, we give your managers practical, evidence-based training that's tailored to your workplace.",
+  "intro": "We're a small, specialist team, so the people you speak to are the people who deliver your training. Between us we bring clinical therapy experience and frontline mental health support, so your managers get practical, evidence-based training that's tailored to your workplace.",
   "people": [
     {
       "name": "Kelly Marie",
@@ -9,15 +9,18 @@
       "credentials": "MBACP",
       "bio": "Kelly is a BACP-registered psychotherapist who specialises in workplace mental health. She has worked in-house with LADbible and Genuit Group, providing staff counselling, manager training and coaching for leaders and HR.\n\nShe understands what businesses and employees need to be well at work, and will tell an organisation what's really going on, not what it wants to hear. Her strategies are built to work in real workplaces.\n\nShe works from psychodynamic theory, with integrative and trauma-informed approaches.",
       "image": "/images/kelly-marie.jpeg",
-      "imageAlt": "Kelly Marie, psychotherapist"
+      "imageAlt": "Kelly Marie, psychotherapist",
+      "linkedin": "https://www.linkedin.com/in/kelly-marie-mbacp-78a0791b0/",
+      "memberOf": "British Association for Counselling and Psychotherapy"
     },
     {
       "name": "Ella Kitching",
       "role": "Training Lead & Head of Media",
       "credentials": "BSc (Hons) Psychology",
-      "bio": "Ella delivers KMW's mental health training for managers and HR. She has a BSc in Psychology and has worked as a mental health support worker, so she knows what it's like to support someone who's struggling day to day.\n\nShe holds Level 1 and 2 qualifications in counselling concepts and is currently training in mindfulness.\n\nShe also hosts The Kelly Marie Podcast and runs KMW's social media.",
+      "bio": "Ella delivers KMW's mental health training for managers and HR alongside Kelly Marie. She has a BSc in Psychology and has worked as a mental health support worker, so she knows what it's like to support someone who's struggling day to day.\n\nShe holds Level 1 and 2 qualifications in counselling concepts and is currently training in mindfulness.\n\nShe also hosts The Kelly Marie Podcast and runs KMW's social media.",
       "image": "/images/ella-kitching.jpeg",
-      "imageAlt": "Ella Kitching, Training Lead"
+      "imageAlt": "Ella Kitching, Training Lead",
+      "linkedin": "https://www.linkedin.com/in/ellakitching/"
     }
   ],
   "ctaButtonIcon": "message-circle",

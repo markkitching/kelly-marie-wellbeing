@@ -159,7 +159,11 @@ def build(slug, title):
             + sub("bio", "Short biography", "text")
             + sub("image", "Photo", "image")
             + sub("imageAlt", "Photo description", "string",
-                  description="Read aloud to people using screen readers, and used by search engines. Describe who or what the photo shows."), summary="{name}")
+                  description="Read aloud to people using screen readers, and used by search engines. Describe who or what the photo shows.")
+            + sub("linkedin", "LinkedIn link (optional)", "string",
+                  description="Their LinkedIn profile address, starting https://. Shown as a small LinkedIn icon on their card. Leave empty to hide it.")
+            + sub("memberOf", "Professional body (optional, for search engines)", "string",
+                  description="The full name of a professional body they're a member of, e.g. British Association for Counselling and Psychotherapy. Given to Google and AI search tools; not shown on the page."), summary="{name}")
 
     if "quote" in blocks:
         body += f("quote", "Quote (optional — shown on the dark band)", "text")
