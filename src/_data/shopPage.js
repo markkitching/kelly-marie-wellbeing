@@ -2,7 +2,9 @@ const fs = require("fs");
 const path = require("path");
 
 const FILE = path.join(__dirname, "..", "content", "shop.json");
-const CONTACT_URL = require("./links.js")().contact;
+const LINKS = require("./links.js")();
+const CONTACT_URL = LINKS.contact;
+const SHOP_URL = LINKS.site + "/shop/";
 
 // The Shop page (src/shop.njk): printed mental health sheets, ordered by enquiry. There is
 // no basket or checkout; the one button goes to the contact form, and its text and link
@@ -21,6 +23,48 @@ const rows = (raw, required, keys) =>
   (Array.isArray(raw) ? raw : [])
     .map((row) => Object.fromEntries(keys.map((key) => [key, clean((row || {})[key])])))
     .filter((row) => row[required]);
+
+// The business name, as the site header shows it (Header in the CMS).
+function brandName() {
+  try {
+    const header = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "content", "header.json"), "utf8")) || {};
+    return [clean(header.logoLine1), clean(header.logoLine2)].filter(Boolean).join(" ") || "Kelly Marie Wellbeing";
+  } catch {
+    return "Kelly Marie Wellbeing";
+  }
+}
+
+// Product structured data for Google and AI search tools (printed in src/shop.njk): one
+// product, with an offer per pricing pack, so a price or pack size changed in the CMS
+// changes it too. Null without a product name or any packs.
+function productSchema(raw, packs) {
+  const name = clean(raw.productName);
+  if (!name || !packs.length) return null;
+  const delivery = num(raw.deliveryPrice) ?? 0;
+  const image = clean(raw.image1);
+  return {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name,
+    ...(clean(raw.productDescription) && { description: clean(raw.productDescription) }),
+    ...(image && { image: /^https?:\/\//.test(image) ? image : LINKS.site + image }),
+    brand: { "@type": "Brand", name: brandName() },
+    url: SHOP_URL,
+    offers: packs.map((pack) => ({
+      "@type": "Offer",
+      name: pack.setsText ? `${pack.name} pack (${pack.setsText})` : `${pack.name} pack`,
+      price: pack.priceValue,
+      priceCurrency: "GBP",
+      availability: "https://schema.org/InStock",
+      url: SHOP_URL,
+      shippingDetails: {
+        "@type": "OfferShippingDetails",
+        shippingRate: { "@type": "MonetaryAmount", value: delivery, currency: "GBP" },
+        shippingDestination: { "@type": "DefinedRegion", addressCountry: "GB" },
+      },
+    })),
+  };
+}
 
 module.exports = () => {
   let raw = {};
@@ -66,6 +110,7 @@ module.exports = () => {
         name,
         highlight: pack.highlight === true,
         price: pounds(price),
+        priceValue: price,
         setsText: fill(raw.setsText, values),
         detailText: fill(raw.packDetailText, values),
         perSetText: fill(raw.perSetText, values),
@@ -107,5 +152,6 @@ module.exports = () => {
     showFaqs: raw.showFaqs === true,
     faqsTitle: clean(raw.faqsTitle),
     faqs: rows(raw.faqs, "question", ["question", "answer", "linkLabel", "linkHref"]),
+    productSchema: productSchema(raw, packs),
   };
 };

@@ -609,3 +609,15 @@ content:
           - name: linkHref
             label: Link address (optional)
             type: string
+      - name: productName
+        label: Product name for search engines
+        description: Given to Google and AI search tools as structured data, with each pack's price and size from Pricing packs above. Not shown on the page.
+        type: string
+      - name: productDescription
+        label: Product description for search engines
+        description: One or two sentences about the leaflet pack, for Google and AI search tools. Not shown on the page.
+        type: text
+      - name: deliveryPrice
+        label: Delivery cost for search engines (£)
+        description: UK delivery cost given to Google, for every pack. 0 means free delivery. Not shown on the page; the line under the packs is what visitors see.
+        type: number
