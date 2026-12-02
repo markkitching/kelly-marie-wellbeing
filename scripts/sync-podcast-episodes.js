@@ -36,7 +36,7 @@
  *   node scripts/sync-podcast-episodes.js --fixture path/to/response.xml
  *
  * Environment:
- *   YOUTUBE_CHANNEL      @handle or UC… id. Defaults to the show's handle, so normally
+ *   YOUTUBE_CHANNEL      @handle or UC… id. Defaults to the show's UC… id, so normally
  *                        nothing needs setting at all.
  *   YOUTUBE_API_KEY      only for --source youtube-api
  *   SPOTIFY_CLIENT_ID / SPOTIFY_CLIENT_SECRET   only for --source spotify
@@ -46,9 +46,11 @@
 const fs = require("fs");
 const path = require("path");
 
-// The handle is enough — the UC… id is looked up from the channel page. A channel id
-// isn't secret, so it lives here rather than in repository settings.
-const CHANNEL = process.env.YOUTUBE_CHANNEL_ID || process.env.YOUTUBE_CHANNEL || "@TheKellyMariePodcast";
+// The UC… id of @TheKellyMariePodcast. A channel id isn't secret, so it lives here rather
+// than in repository settings. Using the id means no lookup on the channel page, which
+// often failed from GitHub's runners with "Headers Overflow". A handle still works if
+// YOUTUBE_CHANNEL is set to one, but it brings that lookup back.
+const CHANNEL = process.env.YOUTUBE_CHANNEL_ID || process.env.YOUTUBE_CHANNEL || "UC2q4AhRCkw50Ribjd8W8Kyw";
 const SHOW_ID = process.env.SPOTIFY_SHOW_ID || "033TZ1QVIUJCQZ6TJ2XBYH";
 const MARKET = process.env.SPOTIFY_MARKET || "GB";
 const LIMIT = Math.min(Number(process.env.EPISODE_SYNC_LIMIT || 30), 50);
