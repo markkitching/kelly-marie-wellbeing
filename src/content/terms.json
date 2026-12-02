@@ -1,0 +1,51 @@
+{
+  "heading": "Terms of Sale",
+  "lastUpdated": "Last updated: December 2026",
+  "intro": "These terms apply when you buy printed sheets from our [shop](/shop/). Please read them before you buy. If you're buying as a consumer, nothing in them affects your legal rights.",
+  "sections": [
+    {
+      "heading": "Who we are",
+      "text": "{business} is a partnership run by Kelly Marie and Ella Kitching.\n\nAddress: {address}\nEmail: {email}"
+    },
+    {
+      "heading": "Ordering and payment",
+      "text": "You order and pay on a secure checkout page run by Stripe, our payment provider. We never see or store your card details. The price shown on our shop is the price you pay, and UK delivery is free. Your order is accepted when your payment goes through and you receive a confirmation email."
+    },
+    {
+      "heading": "Your support contacts",
+      "text": "Every pack includes your own support contacts, printed on each \"{whatHelps}\" sheet. You give them at checkout, and we print them exactly as you give them, so please check them carefully. Before we print, we'll email you a proof to check and approve. Only include people's names and numbers if they've agreed to be listed."
+    },
+    {
+      "heading": "Delivery",
+      "text": "We post orders free of charge to the UK address you give at checkout. Your order usually arrives within a week of you approving your proof. If there's a delay, we'll tell you. If we haven't sent your order within 30 days, you can cancel for a full refund."
+    },
+    {
+      "heading": "Cancelling and returns",
+      "text": "If you're buying as a consumer, the law usually lets you cancel within 14 days of receiving an order.\n\nBecause every pack is printed with your own support contacts, it's made specially for you, so this right to cancel doesn't apply once we've started printing. Before then, email us and we'll cancel and refund your order in full. After that, packs can't be returned unless they're faulty or we've made a mistake.\n\nIf, exceptionally, you don't give us any support contacts to print, your pack isn't personalised, so you can cancel within 14 days of receiving it. Email us, then post the sheets back unused within 14 days; return postage is your cost. We'll refund you within 14 days of getting them back.\n\nThe legal right to cancel is for consumers. If you're buying for your organisation and need to change an order, email us and we'll do our best to help."
+    },
+    {
+      "heading": "Faulty or damaged sheets",
+      "text": "If your sheets arrive damaged, misprinted or not as described, email us, ideally with a photo, and we'll replace them or give you a refund."
+    },
+    {
+      "heading": "About the content",
+      "text": "The sheets give general information about mental health. They aren't medical advice, a diagnosis or a replacement for professional support. Anyone who is struggling should speak to their GP or a qualified professional. In an emergency, call 999.\n\nThe sheets are our copyright. Please don't copy, scan or reproduce them, in print or online, without our permission."
+    },
+    {
+      "heading": "Our responsibility to you",
+      "text": "We're responsible for losses you suffer that are a foreseeable result of us breaking these terms. We're not responsible for losses that weren't foreseeable, or for business losses such as lost profit. Nothing here limits our responsibility where the law doesn't allow it to be limited."
+    },
+    {
+      "heading": "Your information",
+      "text": "How we use the details you give when you order is explained in our [privacy policy](/privacy/)."
+    },
+    {
+      "heading": "The law",
+      "text": "These terms are governed by the law of England and Wales. If you're a consumer, you can bring a claim in the courts of England and Wales, or in the courts of Scotland or Northern Ireland if you live there. If there's a problem, please email us first and we'll try to put it right."
+    },
+    {
+      "heading": "Changes to these terms",
+      "text": "We may update these terms from time to time. The terms in place when you placed your order apply to it."
+    }
+  ]
+}
