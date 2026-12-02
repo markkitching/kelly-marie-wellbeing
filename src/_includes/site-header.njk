@@ -43,6 +43,7 @@
   {%- set org = {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
+    "@id": links.site + "/#organization",
     "name": content.header.logoLine1 + " " + content.header.logoLine2,
     "url": links.site + "/",
     "logo": links.site + (content.header.logoImage or "/images/share-image.jpg"),

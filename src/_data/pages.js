@@ -5,6 +5,7 @@ const PAGES_DIR = path.join(__dirname, "..", "content", "pages");
 
 // Where a page's closing button goes when the editor hasn't set a link.
 const CONTACT_URL = require("./links.js")().contact;
+const { businessName, ORG_ID, absolute, site: SITE } = require("../lib/business.js");
 
 // How many episodes the podcast page shows. The editor can list every episode and hide
 // or reorder them freely; only this many of the shown ones reach the page, with a link
@@ -73,6 +74,33 @@ const rows = (raw, required, keys) =>
 // the "coming soon" placeholder in holding.njk.
 //
 // Read fresh each time rather than require()d, so `eleventy --serve` picks up edits.
+// Person structured data for Google and AI search tools, one per team member on a page's
+// People list (printed by page-body.njk, not shown). Built from the same fields as the
+// cards, so editing a person in the CMS changes it too. worksFor points at the business's
+// own entry on the homepage (src/lib/business.js).
+const slugify = (text) => text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+function peopleSchema(people, pageUrl) {
+  if (!people.length) return null;
+  const worksFor = { "@type": "ProfessionalService", "@id": ORG_ID, name: businessName(), url: SITE + "/" };
+  return {
+    "@context": "https://schema.org",
+    "@graph": people.map((person) => ({
+      "@type": "Person",
+      "@id": `${SITE}${pageUrl}#${slugify(person.name)}`,
+      name: person.name,
+      ...(person.role && { jobTitle: person.role }),
+      ...(person.credentials && {
+        hasCredential: { "@type": "EducationalOccupationalCredential", name: person.credentials },
+      }),
+      ...(person.memberOf && { memberOf: { "@type": "Organization", name: person.memberOf } }),
+      worksFor,
+      ...(person.image && { image: absolute(person.image) }),
+      url: SITE + pageUrl,
+      ...(/^https:\/\//.test(person.linkedin) && { sameAs: [person.linkedin] }),
+    })),
+  };
+}
+
 module.exports = () => {
   const pages = {};
 
@@ -115,7 +143,7 @@ module.exports = () => {
       productsTitle: clean(raw.productsTitle),
       products: rows(raw.products, "name", ["name", "price", "description", "image", "meta", "href"]),
       peopleTitle: clean(raw.peopleTitle),
-      people: rows(raw.people, "name", ["name", "role", "credentials", "bio", "image", "imageAlt"]),
+      people: rows(raw.people, "name", ["name", "role", "credentials", "bio", "image", "imageAlt", "linkedin", "memberOf"]),
       faqsTitle: clean(raw.faqsTitle),
       faqs: rows(raw.faqs, "question", ["question", "answer"]),
       quote: clean(raw.quote),
@@ -133,6 +161,8 @@ module.exports = () => {
 
     // The listen buttons double as the "everything else is over here" link when the
     // episode list is capped.
+    page.peopleSchema = peopleSchema(page.people, `/${path.basename(file, ".json")}/`);
+
     page.primaryLink = page.links.find((link) => link.href) || null;
     page.episodesTruncated = page.episodes.length > EPISODE_LIMIT;
     page.episodes = page.episodes.slice(0, EPISODE_LIMIT);

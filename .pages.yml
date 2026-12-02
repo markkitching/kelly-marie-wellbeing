@@ -1475,6 +1475,14 @@ content:
             label: Photo description
             description: Read aloud to people using screen readers, and used by search engines. Describe who or what the photo shows.
             type: string
+          - name: linkedin
+            label: LinkedIn link (optional)
+            description: Their LinkedIn profile address, starting https://. Shown as a small LinkedIn icon on their card. Leave empty to hide it.
+            type: string
+          - name: memberOf
+            label: Professional body (optional, for search engines)
+            description: The full name of a professional body they're a member of, e.g. British Association for Counselling and Psychotherapy. Given to Google and AI search tools; not shown on the page.
+            type: string
       - name: faqsTitle
         label: Questions — section heading (leave blank for "Common questions")
         type: string

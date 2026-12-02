@@ -282,6 +282,10 @@
 
 {% if pageContent.people | length %}
 <!-- ══════════════════════════ PEOPLE ══════════════════════════ -->
+{#- Person structured data for Google and AI search tools, built in _data/pages.js. -#}
+{%- if pageContent.peopleSchema %}
+<script type="application/ld+json">{{ pageContent.peopleSchema | dump | replace("<", "\\u003c") | safe }}</script>
+{%- endif %}
 {%- set bg = "bg-white" if blockIndex % 2 == 0 else "bg-stone" -%}
 <section class="{{ bg }} py-20">
   <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -306,6 +310,14 @@
           {% endif %}
           {% if person.bio %}
           <p class="text-gray-600 text-sm leading-relaxed mt-4">{{ person.bio | lines }}</p>
+          {% endif %}
+          {#- At the foot of the card (mt-auto), so the icons line up across a row. -#}
+          {% if person.linkedin %}
+          <div class="mt-auto pt-5">
+            <a href="{{ person.linkedin }}" target="_blank" rel="noopener" aria-label="{{ person.name }} on LinkedIn" class="inline-flex items-center justify-center w-9 h-9 -ml-2 rounded-full text-sage hover:text-forest hover:bg-stone transition-colors">
+              <svg viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5" aria-hidden="true"><path d="{{ socialIcons.linkedin.path }}"/></svg>
+            </a>
+          </div>
           {% endif %}
         </div>
       </div>
