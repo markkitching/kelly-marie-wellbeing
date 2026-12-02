@@ -89,10 +89,13 @@
   .home-more { display: block; text-align: center; margin: 44px 0 18px; }
   .tile-pod, .tile-shop, .tile-team { background: #fff; }
   .tile-pic { height: 120px; border-radius: 18px; margin-bottom: 20px; display: flex; align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0; }
-  .tile-pod .tile-pic img { width: 84px; height: 84px; border-radius: 18px; object-fit: cover; border: 4px solid #fff; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08); }
+  .tile-pod .tile-pic img { width: 108px; height: 108px; border-radius: 22px; object-fit: cover; border: 4px solid #fff; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08); }
   .tile-shop .tile-pic img { width: 100%; height: 100%; object-fit: contain; }
-  .tile-faces img { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; object-position: top; border: 3px solid #fff; }
-  .tile-faces img + img { margin-left: -14px; }
+  .tile-faces img { width: 104px; height: 104px; border-radius: 50%; object-fit: cover; object-position: top; border: 3px solid #fff; }
+  .tile-faces img + img { margin-left: -20px; }
+  /* The bigger logo's shadow and the photos' white rings reach the edge of the picture
+     area, so let them show rather than be clipped. */
+  .tile-pod .tile-pic, .tile-team .tile-pic { overflow: visible; }
   .home-calc { display: flex; align-items: center; gap: 28px; background: #fff; border-radius: 28px; padding: 36px 40px; transition: transform 0.25s ease; }
   .home-calc:hover { transform: translateY(-3px); }
   @media (prefers-reduced-motion: reduce) { .home-calc { transition: none; } .home-calc:hover { transform: none; } }
