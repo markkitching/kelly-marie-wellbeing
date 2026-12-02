@@ -351,7 +351,7 @@
                 <i data-lucide="clock" class="w-5 h-5 text-forest"></i>
               </div>
               <div>
-                <div class="text-sm font-semibold text-forest mb-0.5">Availability</div>
+                <div class="text-sm font-semibold text-forest mb-0.5">{{ sections.contact.availabilityLabel or "Availability" }}</div>
                 <p class="text-gray-600">{{ sections.contact.availability | lines }}</p>
               </div>
             </div>
@@ -419,19 +419,20 @@
               placeholder="Tell us a little about your organisation and what you're looking for."></textarea>
           </div>
 
+          {#- The choices are "How did you hear about us?" options in the CMS; with none, the
+              question goes. Each option's text is what arrives in the enquiry email. -#}
+          {%- if sections.contact.heardOptions | length %}
           <div>
             <label for="heard" class="block text-sm font-semibold text-forest mb-1.5">How did you hear about us?</label>
             <select id="heard" name="heard_about"
               class="w-full border border-gray-200 rounded px-4 py-3 text-sm text-gray-800 bg-white focus:outline-none focus:ring-2 focus:ring-sage/40 focus:border-sage transition-colors">
               <option value="">Please select (optional)</option>
-              <option>Google / web search</option>
-              <option>Psychology Today</option>
-              <option>BACP directory</option>
-              <option>Word of mouth / referral</option>
-              <option>Social media</option>
-              <option>Other</option>
+              {% for option in sections.contact.heardOptions %}
+              <option>{{ option.label }}</option>
+              {% endfor %}
             </select>
           </div>
+          {%- endif %}
 
           <!-- Consent checkbox -->
           <label class="flex items-start gap-3 cursor-pointer">
