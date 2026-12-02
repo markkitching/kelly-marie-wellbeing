@@ -27,6 +27,9 @@
   .home-hero h1 { font-family: 'Playfair Display', Georgia, serif; color: var(--dark); font-size: clamp(44px, 6vw, 72px); line-height: 1.1; margin: 22px 0; }
   .home-hero h1 em { color: var(--accent-text); }
   .home-hero p { color: #4b5563; font-size: 18px; line-height: 1.65; max-width: 32rem; margin-bottom: 12px; }
+  /* The credibility line under the first paragraph: small and quiet, like a badge. */
+  .home-proof { display: inline-flex; align-items: center; gap: 8px; margin: 4px 0 18px; padding: 6px 14px 6px 10px; border-radius: 999px; background: var(--cream); color: var(--dark); font-size: 14px; font-weight: 500; line-height: 1.4; }
+  .home-proof svg { width: 18px; height: 18px; flex-shrink: 0; color: var(--accent-text); }
   .home-hero .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 30px; }
   .home-arch-wrap { position: relative; justify-self: center; width: 100%; max-width: 480px; isolation: isolate; }
   .home-arch { border-radius: 999px 999px 28px 28px; overflow: hidden; aspect-ratio: 1 / 1.08; background: var(--cream); }
@@ -99,7 +102,7 @@
   .home-calc p { color: #4b5563; font-size: 16px; }
 
   /* ── Closing card ── */
-  .home-cta { padding: 0 0 96px; }
+  .home-cta { padding: 0 0 40px; }
   .home-cta-card { background: var(--dark); border-radius: 40px; padding: 72px 56px; display: flex; justify-content: space-between; gap: 40px; align-items: center; position: relative; overflow: hidden; }
   .home-cta-card .tree-mark { left: -90px; top: 50%; transform: translateY(-50%); width: 380px; height: 380px; opacity: 0.07; }
   .home-cta-card h2 { font-family: 'Playfair Display', Georgia, serif; color: #fff; font-size: clamp(32px, 4vw, 50px); line-height: 1.15; position: relative; }

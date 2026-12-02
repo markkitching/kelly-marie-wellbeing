@@ -21,6 +21,7 @@ homePage: true
         {%- endif %}
         <h1>{{ hero.headingLead }} <em>{{ hero.headingEmphasis }}</em></h1>
         {%- if hero.paragraph1 %}<p>{{ hero.paragraph1 | lines }}</p>{% endif %}
+        {%- if hero.proofLine %}<span class="home-proof"><i data-lucide="badge-check" aria-hidden="true"></i>{{ hero.proofLine }}</span>{% endif %}
         {%- if hero.paragraph2 %}<p>{{ hero.paragraph2 | lines }}</p>{% endif %}
 {#- Each button is its own field: clear the label in the editor and the button goes. -#}
 {%- if hero.primaryButton or hero.secondaryButton or hero.calculatorButton %}

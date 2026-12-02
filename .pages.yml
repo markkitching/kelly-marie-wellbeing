@@ -17,7 +17,8 @@ content:
     format: json
     fields:
       - name: title
-        label: Browser tab title
+        label: Homepage title (browser tab and Google)
+        description: The homepage's title in browser tabs, Google results and link previews. Aim for about 60 characters.
         type: string
       - name: description
         label: Search-engine description
@@ -47,6 +48,33 @@ content:
             label: Shop
             description: Empty uses the Shop page's intro.
             type: text
+      - name: titles
+        label: Titles for other pages (browser tab and Google)
+        description: Leave one empty to use the page's name followed by "| Kelly Marie Wellbeing". Aim for about 60 characters.
+        type: object
+        fields:
+          - name: counselling
+            label: Counselling
+            type: string
+          - name: trainingCoaching
+            label: Training & Coaching
+            type: string
+          - name: podcast
+            label: Podcast
+            type: string
+          - name: meetTheTeam
+            label: Meet the Team
+            type: string
+          - name: contact
+            label: Contact
+            type: string
+          - name: shop
+            label: Shop
+            type: string
+      - name: organisationDescription
+        label: Business description for search engines
+        description: One or two sentences about Kelly Marie Wellbeing, given to Google and AI search tools as structured data. Not shown on the page.
+        type: text
       - name: formspreeEndpoint
         label: Contact form address (Formspree)
         type: string
@@ -637,6 +665,10 @@ content:
       - name: paragraph1
         label: Intro paragraph 1
         type: text
+      - name: proofLine
+        label: Credibility line
+        description: A short, small line under intro paragraph 1, e.g. who leads the work. Leave empty to hide it.
+        type: string
       - name: paragraph2
         label: Intro paragraph 2
         type: text

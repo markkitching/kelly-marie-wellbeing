@@ -3,11 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>{% if pageTitle %}{{ pageTitle }} | {{ content.header.logoLine1 }} {{ content.header.logoLine2 }}{% else %}{{ content.site.title }}{% endif %}</title>
-  {#- A page's own description from Page settings, by address; templates that set
-      pageDescription themselves (Shop, calculator, Terms, Privacy) are the fallback. -#}
-  {%- set ownDescriptions = content.site.descriptions or {} -%}
+  {#- A page's own title and description from Page settings, by address. Without its own
+      title a page is "Name | Kelly Marie Wellbeing"; templates that set pageDescription
+      themselves (Shop, calculator, Terms, Privacy) are the description fallback. -#}
   {%- set descriptionKey = {"/counselling/": "counselling", "/training-coaching/": "trainingCoaching", "/podcast/": "podcast", "/meet-the-team/": "meetTheTeam", "/contact/": "contact", "/shop/": "shop"}[page.url] -%}
+  {%- set ownTitle = ((content.site.titles or {})[descriptionKey] if descriptionKey else "") -%}
+  {%- set fullTitle = ownTitle or ((pageTitle + " | " + content.header.logoLine1 + " " + content.header.logoLine2) if pageTitle else content.site.title) -%}
+  <title>{{ fullTitle }}</title>
+  {%- set ownDescriptions = content.site.descriptions or {} -%}
   {%- set pageDescription = (ownDescriptions[descriptionKey] if descriptionKey else "") or pageDescription or content.site.description -%}
   <meta name="description" content="{{ pageDescription }}" />
 
@@ -15,7 +18,7 @@
        its own words; the rest use the site-wide description. -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="{{ content.header.logoLine1 }} {{ content.header.logoLine2 }}" />
-  <meta property="og:title" content="{% if pageTitle %}{{ pageTitle }}{% else %}{{ content.site.title }}{% endif %}" />
+  <meta property="og:title" content="{{ ownTitle or (pageTitle if pageTitle else content.site.title) }}" />
   <meta property="og:description" content="{{ pageDescription }}" />
   <meta property="og:url" content="{{ links.site }}{{ page.url }}" />
   {# The logo card (src/images/share-image.jpg, 1200×630) shown when a link is shared. #}
@@ -26,6 +29,24 @@
   <meta name="twitter:card" content="summary_large_image" />
   {%- if noindex %}
   <meta name="robots" content="noindex" />
+  {%- endif %}
+  {%- if homePage %}
+  {#- Who the business is, for Google and AI search tools. The description is
+      "Business description for search engines" under Page settings. -#}
+  {%- set orgLinks = [] -%}
+  {%- for link in content.footer.socialLinks or [] %}{% if link.href %}{% set pushed = orgLinks.push(link.href) %}{% endif %}{% endfor %}
+  {%- set org = {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": content.header.logoLine1 + " " + content.header.logoLine2,
+    "url": links.site + "/",
+    "logo": links.site + (content.header.logoImage or "/images/share-image.jpg"),
+    "image": links.site + "/images/share-image.jpg",
+    "email": content.contact.email,
+    "description": content.site.organisationDescription or content.site.description,
+    "sameAs": orgLinks
+  } -%}
+  <script type="application/ld+json">{{ org | dump | replace("<", "\\u003c") | safe }}</script>
   {%- endif %}
 
   <!-- Favicon -->

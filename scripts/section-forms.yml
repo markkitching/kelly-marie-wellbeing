@@ -25,6 +25,10 @@ sections:
       - name: paragraph1
         label: Intro paragraph 1
         type: text
+      - name: proofLine
+        label: Credibility line
+        description: A short, small line under intro paragraph 1, e.g. who leads the work. Leave empty to hide it.
+        type: string
       - name: paragraph2
         label: Intro paragraph 2
         type: text
