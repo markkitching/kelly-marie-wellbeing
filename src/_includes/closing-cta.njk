@@ -1,0 +1,31 @@
+{#- The closing call to action: a heading, a line of text and up to two buttons, centred.
+    Shared by the block pages (page-body.njk) and the Counselling page, so they match.
+    Expects `cta` = { heading, text, buttonLabel, buttonIcon, buttonHref, backLabel } and
+    `bg`, the section's background class. -#}
+<section class="{{ bg }} py-20">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+    {% if cta.heading %}
+    <h2 class="font-serif text-forest text-3xl mb-4">{{ cta.heading }}</h2>
+    {% endif %}
+    {% if cta.text %}
+    <p class="text-gray-600 leading-relaxed max-w-2xl mx-auto mb-8">{{ cta.text | lines }}</p>
+    {% endif %}
+
+    {%- if cta.buttonLabel or cta.backLabel %}
+    <div class="flex flex-wrap gap-4 justify-center">
+      {%- if cta.buttonLabel %}
+      <a href="{{ cta.buttonHref }}" class="inline-flex items-center gap-2 bg-forest text-white font-medium px-6 py-3 rounded-full hover:bg-sage transition-colors">
+        <i data-lucide="{{ cta.buttonIcon }}" class="w-4 h-4"></i>
+        {{ cta.buttonLabel }}
+      </a>
+      {%- endif %}
+      {%- if cta.backLabel %}
+      <a href="/" class="inline-flex items-center gap-2 border border-forest text-forest font-medium px-6 py-3 rounded-full hover:bg-forest hover:text-white transition-colors">
+        <i data-lucide="arrow-left" class="w-4 h-4"></i>
+        {{ cta.backLabel }}
+      </a>
+      {%- endif %}
+    </div>
+    {%- endif %}
+  </div>
+</section>

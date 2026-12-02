@@ -182,7 +182,7 @@ def build(slug, title):
 SECTION_LABELS = {
     "hero": "Top section (hero)", "about": "About Kelly", "services": "Services",
     "workplace": "Workplace Wellness", "approach": "Therapeutic approach",
-    "process": "The process", "contact": "Contact", "home": "Homepage tiles",
+    "process": "The process", "closing": "Get in touch (end of page)", "contact": "Contact", "home": "Homepage tiles",
 }
 
 # Sections a page doesn't render, so it gets no form for them either. The Counselling
@@ -194,7 +194,7 @@ SECTIONS_OMITTED = {"counselling": {"contact"}}
 # the footer prints the email address on every page.
 SECTIONS_SHOWN = {
     "index": ["hero", "home"],
-    "counselling": ["hero", "about", "services", "workplace", "approach", "process"],
+    "counselling": ["hero", "about", "services", "workplace", "approach", "process", "closing"],
 }
 # The contact section is no longer on any page's section list, but it has a page of its
 # own, so it still needs a form.
