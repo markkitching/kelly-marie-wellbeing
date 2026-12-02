@@ -258,7 +258,7 @@ const test = async (name, fn) => {
     await fresh.context().close();
   });
 
-  await test("the honeypot is off screen, out of the tab order and hidden from screen readers", async () => {
+  await test("the honeypot is hidden, out of the tab order and hidden from screen readers", async () => {
     // A fresh page: on the one above, the form has been sent and is hidden.
     const fresh = await openCalculator();
     const hp = fresh.locator("[data-calc-form] [name=_gotcha]");
@@ -266,8 +266,8 @@ const test = async (name, fn) => {
     assert.strictEqual(await hp.getAttribute("tabindex"), "-1");
     assert.strictEqual(await hp.getAttribute("autocomplete"), "off");
     assert.strictEqual(await hp.getAttribute("aria-hidden"), "true");
-    const box = await hp.boundingBox();
-    assert.ok(box && box.x + box.width < 0, "it should sit off screen");
+    // Fully hidden, so browser autofill can't fill it in for a real visitor.
+    assert.strictEqual(await hp.evaluate((el) => getComputedStyle(el).display), "none");
     await fresh.context().close();
   });
 
