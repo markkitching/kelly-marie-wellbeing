@@ -77,6 +77,8 @@ def build(slug, title):
     body += f("eyebrow", "Small heading above the title (optional)", "string")
     body += f("heading", f'Page title (leave blank to use "{title}")', "string")
     body += f("intro", "Intro paragraph (shown slightly larger)", "text")
+    body += f("proofLine", "Credibility line (optional)", "string", extra=
+              "        description: A short, small badge under the intro paragraph, e.g. who delivers the work. Leave empty to hide it.\n")
     body += f("body", "Main text (press Enter for new lines)", "text")
     body += f("image", "Photo (optional — sits beside the main text)", "image")
     body += ("      - name: mainTextPosition\n"
