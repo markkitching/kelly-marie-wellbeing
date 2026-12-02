@@ -1,6 +1,6 @@
 {
-  "title": "Kelly Marie Wellbeing | Bespoke Workplace Wellbeing Services",
-  "description": "Kelly Marie Wellbeing. BACP-registered counselling and psychotherapy, workplace wellbeing and mental health training for managers. Online and in person.",
+  "title": "Mental Health Training for Managers & HR | Kelly Marie Wellbeing",
+  "description": "Psychotherapist-led mental health training for managers and HR teams. Help your managers spot when someone is struggling, know what to say, and act before it becomes absence. UK-wide, on site or online.",
   "descriptions": {
     "counselling": "Counselling and psychotherapy with Kelly Marie, a BACP-registered psychotherapist. Face to face, at your workplace or online.",
     "trainingCoaching": "Practical mental health training and coaching for managers, HR and teams, based on clinical practice. On site or remote, bespoke and adapted to your organisation.",
@@ -9,5 +9,14 @@
     "contact": "Get in touch with Kelly Marie Wellbeing about counselling, mental health training or leaflets. Every enquiry is treated in confidence.",
     "shop": "Printed mental health leaflets for your workplace, written by a BACP-registered psychotherapist, with your own support contacts. Free UK delivery."
   },
+  "titles": {
+    "counselling": "",
+    "trainingCoaching": "",
+    "podcast": "",
+    "meetTheTeam": "",
+    "contact": "",
+    "shop": ""
+  },
+  "organisationDescription": "Psychotherapist-led mental health training for managers and HR teams, coaching for leaders, and confidential counselling for staff. UK-wide, on site or online.",
   "formspreeEndpoint": "https://formspree.io/f/mwvjrpyo"
 }

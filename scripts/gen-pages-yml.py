@@ -198,7 +198,7 @@ STANDALONE_FORMS = ["contact"]
 
 # Individual fields a page doesn't render. The Counselling page's hero has no buttons,
 # so offering somewhere to type their labels would be offering to edit nothing.
-FIELDS_OMITTED = {"counselling": {"hero": {"primaryButton", "primaryButtonIcon", "secondaryButton"}}}
+FIELDS_OMITTED = {"counselling": {"hero": {"primaryButton", "primaryButtonIcon", "secondaryButton", "proofLine"}}}
 
 
 def drop_fields(block, names):
