@@ -1097,6 +1097,10 @@ content:
           - name: meta
             label: Small label underneath (optional)
             type: string
+          - name: homeSummary
+            label: Line on the homepage (optional)
+            description: Shown under this card's title in the Training tile on the homepage. Leave empty to use the first sentence of the description.
+            type: string
       - name: checklistTitle
         label: Checklist — section heading (optional)
         type: string

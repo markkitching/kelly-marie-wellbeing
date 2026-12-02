@@ -96,7 +96,11 @@ def build(slug, title):
             "Each card is shown as a heading and text under a thin line. Drag to reorder. A card with no title is not shown.",
             icon_field(10, "Not shown on the site at the moment.") + sub("title", "Title", "string")
             + sub("description", "Description", "text")
-            + sub("meta", "Small label underneath (optional)", "string"), summary="{title}")
+            + sub("meta", "Small label underneath (optional)", "string")
+            # The homepage's Training tile lists these cards (src/_data/homeTiles.js).
+            + (sub("homeSummary", "Line on the homepage (optional)", "string",
+                   description="Shown under this card's title in the Training tile on the homepage. Leave empty to use the first sentence of the description.")
+               if slug == "training-coaching" else ""), summary="{title}")
 
     if "checklist" in blocks:
         body += f("checklistTitle", "Checklist — section heading (optional)", "string")

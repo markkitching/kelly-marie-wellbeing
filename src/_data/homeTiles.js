@@ -33,12 +33,13 @@ module.exports = () => {
       imageAlt: clean(home.counsellingImageAlt),
     }),
     // The wide tile: its own text if set, otherwise the Training page's intro, and each of
-    // that page's cards with the first sentence of its description.
+    // that page's cards with its "Line on the homepage", or failing that the first
+    // sentence of its description.
     training: tile("training-coaching", {
       text: clean(home.trainingText) || clean(training.intro),
       items: (training.cards || [])
         .filter((card) => clean(card.title))
-        .map((card) => ({ title: clean(card.title), summary: firstSentence(card.description) }))
+        .map((card) => ({ title: clean(card.title), summary: clean(card.homeSummary) || firstSentence(card.description) }))
         .slice(0, 4),
     }),
     podcast: tile("podcast", {
