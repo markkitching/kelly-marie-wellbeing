@@ -356,9 +356,9 @@ The artwork comes from **Artwork for audio-only episodes** on the Podcast form. 
 square and the slot is 16:9, so it is cropped from the centre, which is where the title
 sits. Clear the field and those episodes fall back to a plain "Audio episode" panel.
 
-> **Give an uploaded image a file extension.** `PodcastImage` was uploaded without one,
-> and a file served without a recognised type is not reliably drawn by a browser. It is
-> `PodcastImage.jpg` now.
+> **Give an uploaded image a file extension.** An image uploaded without one (as the
+> first podcast artwork once was) is served without a recognised type, and is not
+> reliably drawn by a browser.
 
 Every card keeps a media area of the same size, so cards sitting side by side line up
 whichever combination they use.

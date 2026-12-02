@@ -15,7 +15,8 @@
     }
   ],
   "episodesTitle": "Episodes",
-  "audioArtwork": "/images/PodcastImage.jpg",
+  "audioArtwork": "/images/kelly-marie-podcast-logo.jpg",
+  "audioArtworkAlt": "The Kelly Marie Podcast logo",
   "episodes": [
     {
       "number": "",

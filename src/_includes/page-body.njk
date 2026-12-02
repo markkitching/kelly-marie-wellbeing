@@ -178,7 +178,7 @@
           {%- if pageContent.audioArtwork %}
         <a href="{{ episode.spotify }}" target="_blank" rel="noopener" class="episode-art"
           aria-label="Listen to &ldquo;{{ episode.title }}&rdquo; on Spotify">
-          <img src="{{ pageContent.audioArtwork }}" alt="Thumbnail for {{ episode.title }}" loading="lazy" />
+          <img src="{{ pageContent.audioArtwork }}" alt="{{ pageContent.audioArtworkAlt or ('Thumbnail for ' + episode.title) }}" loading="lazy" />
         </a>
           {%- else %}
         <div class="episode-media episode-audio">
