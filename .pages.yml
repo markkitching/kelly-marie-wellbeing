@@ -87,6 +87,10 @@ content:
       - name: logoImage
         label: Logo image (optional — overrides the icon below if set)
         type: image
+      - name: logoImageAlt
+        label: Logo image description
+        description: Read aloud to people using screen readers, and used by search engines. Describe what the picture shows. Leave empty only if the picture is purely decorative.
+        type: string
       - name: logoIcon
         label: Logo icon (used only if no logo image is set)
         type: select
@@ -820,6 +824,10 @@ content:
         label: Podcast tile — picture (optional)
         description: Leave empty to use the podcast artwork from the Podcast page.
         type: image
+      - name: podcastImageAlt
+        label: Podcast tile — picture description
+        description: Read aloud to people using screen readers, and used by search engines. Describe what the picture shows. Leave empty only if the picture is purely decorative.
+        type: string
       - name: podcastLink
         label: Podcast tile — link text
         type: string
@@ -833,6 +841,10 @@ content:
         label: Shop tile — picture (optional)
         description: Leave empty to use the first image from the Shop page.
         type: image
+      - name: shopImageAlt
+        label: Shop tile — picture description
+        description: Read aloud to people using screen readers, and used by search engines. Describe what the picture shows. Leave empty only if the picture is purely decorative.
+        type: string
       - name: shopLink
         label: Shop tile — link text
         type: string
@@ -1435,6 +1447,10 @@ content:
           - name: image
             label: Photo
             type: image
+          - name: imageAlt
+            label: Photo description
+            description: Read aloud to people using screen readers, and used by search engines. Describe who or what the photo shows.
+            type: string
       - name: faqsTitle
         label: Questions — section heading (leave blank for "Common questions")
         type: string
@@ -1572,6 +1588,10 @@ content:
       - name: image
         label: About photo
         type: image
+      - name: imageAlt
+        label: About photo description
+        description: Read aloud to people using screen readers, and used by search engines. Describe what the picture shows. Leave empty only if the picture is purely decorative.
+        type: string
       - name: badges
         label: Credential badges
         type: object
@@ -1711,6 +1731,10 @@ content:
       - name: body
         label: Body text (press Enter for new lines)
         type: text
+      - name: imageAlt
+        label: Image description
+        description: Read aloud to people using screen readers, and used by search engines. Describe what the picture shows. Leave empty only if the picture is purely decorative.
+        type: string
       - name: image
         label: Image (optional — leave empty for full-width text)
         type: image

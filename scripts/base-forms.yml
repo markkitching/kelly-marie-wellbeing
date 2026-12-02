@@ -85,6 +85,10 @@ content:
       - name: logoImage
         label: Logo image (optional — overrides the icon below if set)
         type: image
+      - name: logoImageAlt
+        label: Logo image description
+        description: Read aloud to people using screen readers, and used by search engines. Describe what the picture shows. Leave empty only if the picture is purely decorative.
+        type: string
       - name: logoIcon
         label: Logo icon (used only if no logo image is set)
         type: select

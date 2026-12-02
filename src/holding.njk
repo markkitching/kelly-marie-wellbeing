@@ -3,6 +3,8 @@ pagination:
   data: holdingPages
   size: 1
   alias: page_item
+  # Every generated page, not just the first, so each one is in the sitemap.
+  addAllPagesToCollections: true
 permalink: "/{{ page_item.slug }}/"
 eleventyComputed:
   pageTitle: "{{ page_item.title | safe }}"

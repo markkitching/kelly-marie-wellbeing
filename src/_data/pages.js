@@ -114,7 +114,7 @@ module.exports = () => {
       productsTitle: clean(raw.productsTitle),
       products: rows(raw.products, "name", ["name", "price", "description", "image", "meta", "href"]),
       peopleTitle: clean(raw.peopleTitle),
-      people: rows(raw.people, "name", ["name", "role", "credentials", "bio", "image"]),
+      people: rows(raw.people, "name", ["name", "role", "credentials", "bio", "image", "imageAlt"]),
       faqsTitle: clean(raw.faqsTitle),
       faqs: rows(raw.faqs, "question", ["question", "answer"]),
       quote: clean(raw.quote),

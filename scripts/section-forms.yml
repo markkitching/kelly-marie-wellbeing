@@ -140,6 +140,10 @@ sections:
         label: Podcast tile — picture (optional)
         description: Leave empty to use the podcast artwork from the Podcast page.
         type: image
+      - name: podcastImageAlt
+        label: Podcast tile — picture description
+        description: Read aloud to people using screen readers, and used by search engines. Describe what the picture shows. Leave empty only if the picture is purely decorative.
+        type: string
       - name: podcastLink
         label: Podcast tile — link text
         type: string
@@ -153,6 +157,10 @@ sections:
         label: Shop tile — picture (optional)
         description: Leave empty to use the first image from the Shop page.
         type: image
+      - name: shopImageAlt
+        label: Shop tile — picture description
+        description: Read aloud to people using screen readers, and used by search engines. Describe what the picture shows. Leave empty only if the picture is purely decorative.
+        type: string
       - name: shopLink
         label: Shop tile — link text
         type: string
@@ -220,6 +228,10 @@ sections:
       - name: image
         label: About photo
         type: image
+      - name: imageAlt
+        label: About photo description
+        description: Read aloud to people using screen readers, and used by search engines. Describe what the picture shows. Leave empty only if the picture is purely decorative.
+        type: string
       - name: badges
         label: Credential badges
         type: object
@@ -359,6 +371,10 @@ sections:
       - name: body
         label: Body text (press Enter for new lines)
         type: text
+      - name: imageAlt
+        label: Image description
+        description: Read aloud to people using screen readers, and used by search engines. Describe what the picture shows. Leave empty only if the picture is purely decorative.
+        type: string
       - name: image
         label: Image (optional — leave empty for full-width text)
         type: image
