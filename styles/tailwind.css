@@ -3,3 +3,19 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Formspree's honeypot field (_gotcha) on every form: moved off screen rather than
+   display:none, so bots that skip invisible fields still see it and fill it in. People
+   never see it; tabindex="-1" and aria-hidden keep it out of keyboard and screen reader
+   reach. Absolutely positioned, so it takes up no space in the form. */
+@layer components {
+  .hp-field {
+    position: absolute;
+    left: -10000px;
+    top: auto;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    opacity: 0;
+  }
+}

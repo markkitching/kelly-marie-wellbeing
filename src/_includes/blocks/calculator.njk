@@ -260,8 +260,9 @@
             {#- Filled in on sending: when they agreed, and what they said about updates. -#}
             <input type="hidden" name="consent_given_at" value="" data-calc-consent-time />
             <input type="hidden" name="updates_consent" value="" data-calc-updates-answer />
-            {#- Formspree's honeypot: people never see it, bots fill it in. -#}
-            <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
+            {#- Formspree's honeypot: people never see it, bots fill it in. Off screen rather
+                than display:none (see .hp-field in styles/tailwind.css). -#}
+            <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="hp-field" aria-hidden="true" />
 
             <div class="grid sm:grid-cols-2 gap-5">
               <div>

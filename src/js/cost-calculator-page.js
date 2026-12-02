@@ -19,6 +19,8 @@
   var $$ = function (sel) { return Array.prototype.slice.call(root.querySelectorAll(sel)); };
   var fmt = C.formatGBP;
   var UNLOCK_KEY = "kmw-calc-unlocked";
+  // A form sent sooner than this after the page loaded is taken to be a bot.
+  var MIN_FILL_MS = 3000;
 
   // ── Fields ──────────────────────────────────────
   var staffInput = $("[data-calc-staff]");
@@ -301,6 +303,14 @@
       return;
     }
 
+    // Spam check: sent within 3 seconds of the page loading, or with the hidden honeypot
+    // field filled in, it's a bot. Nothing is sent to Formspree or /api/plan, but it sees
+    // the normal "on its way" message so it learns nothing. (The contact form does the same.)
+    if (performance.now() < MIN_FILL_MS || (form.elements._gotcha && form.elements._gotcha.value)) {
+      showDone({ sent: true, code: "" });
+      return;
+    }
+
     var sentAt = new Date().toISOString();
     var updates = $("[data-calc-updates]").checked;
     $("[data-calc-form-estimate]").value = summaryText();
@@ -317,23 +327,7 @@
     fetch(form.action, { method: "POST", body: stored, headers: { Accept: "application/json" } })
       .then(function (res) {
         if (!res.ok) throw new Error("Server error");
-        return sendPlan(token, updates).then(function (result) {
-          var emailSent = result.sent;
-          try { sessionStorage.setItem(UNLOCK_KEY, "1"); } catch (err) { /* private mode — fine */ }
-          var email = form.elements.email.value.trim();
-          if (emailSent) {
-            $("[data-calc-done-heading]").textContent = "Your plan is on its way";
-            $("[data-calc-thanks]").textContent = "Thank you. We've emailed your plan to " + email +
-              ". It should arrive in the next few minutes; check your junk folder if you can't see it." +
-              (talkBox.checked ? " We'll also be in touch about training." : "");
-          } else {
-            $("[data-calc-done-heading]").textContent = "Thank you";
-            $("[data-calc-thanks]").textContent = "Your details have reached us, but we couldn't email your plan just now. " +
-              "We'll send it to " + email + " as soon as we can." + (result.code ? " (Reference: " + result.code + ")" : "");
-          }
-          setUnlocked(true);
-          $("#calc-summary").focus();
-        });
+        return sendPlan(token, updates).then(showDone);
       })
       .catch(function () {
         formError.textContent = "Sorry, that didn't send. Please try again, or email " + config.contactEmail + ".";
@@ -345,6 +339,25 @@
         submitLabel.textContent = "Email me my plan";
       });
   });
+
+  // The "sent" state: thanks message, summary unlocked. result is sendPlan's { sent, code }.
+  function showDone(result) {
+    var emailSent = result.sent;
+    try { sessionStorage.setItem(UNLOCK_KEY, "1"); } catch (err) { /* private mode — fine */ }
+    var email = form.elements.email.value.trim();
+    if (emailSent) {
+      $("[data-calc-done-heading]").textContent = "Your plan is on its way";
+      $("[data-calc-thanks]").textContent = "Thank you. We've emailed your plan to " + email +
+        ". It should arrive in the next few minutes; check your junk folder if you can't see it." +
+        (talkBox.checked ? " We'll also be in touch about training." : "");
+    } else {
+      $("[data-calc-done-heading]").textContent = "Thank you";
+      $("[data-calc-thanks]").textContent = "Your details have reached us, but we couldn't email your plan just now. " +
+        "We'll send it to " + email + " as soon as we can." + (result.code ? " (Reference: " + result.code + ")" : "");
+    }
+    setUnlocked(true);
+    $("#calc-summary").focus();
+  }
 
   // Asks /api/plan to email the plan. Resolves { sent, code }: sent is false if it can't
   // be (the details are already stored, so the visitor isn't asked to try again), and

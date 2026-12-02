@@ -184,6 +184,8 @@ const test = async (name, fn) => {
     await page.fill("#calc-email", "test@example.com");
     await page.fill("#calc-managers", "12");
     await page.check("#calc-consent");
+    // Anything sent in the first 3 seconds is treated as a bot (tested below).
+    await page.waitForFunction(() => performance.now() > 3000);
     await page.click("[data-calc-submit]");
     await page.locator("[data-calc-download]").waitFor({ state: "visible" });
     const field = (name) => (sent.formspree.match(new RegExp(`name="${name}"\\r\\n\\r\\n([^\\r]*)`)) || [])[1];
@@ -219,6 +221,112 @@ const test = async (name, fn) => {
     assert.ok(!opened, "no summary should open");
     await page.fill("#calc-staff", "50");
     assert.ok(await message.isHidden(), "the message should clear once there's a headcount");
+  });
+
+  // Spam checks: a form sent within 3 seconds of the page loading, or with the hidden
+  // honeypot filled in, sends nothing but shows the normal thanks.
+  const fillPlanForm = async (p) => {
+    await p.fill("#calc-staff", "50");
+    await p.fill("#calc-name", "Quick Bot");
+    await p.fill("#calc-email", "bot@example.com");
+    await p.check("#calc-consent");
+  };
+
+  await test("a plan form sent within 3 seconds of loading sends nothing but says thanks", async () => {
+    sent.formspree = null; sent.plan = null;
+    const fresh = await openCalculator();
+    await fillPlanForm(fresh);
+    assert.ok(await fresh.evaluate(() => performance.now() < 3000), "the test itself took too long to fill the form");
+    await fresh.click("[data-calc-submit]");
+    await fresh.locator("[data-calc-download]").waitFor({ state: "visible" });
+    assert.match(await fresh.locator("[data-calc-done-heading]").innerText(), /on its way/);
+    assert.strictEqual(sent.formspree, null, "nothing should go to Formspree");
+    assert.strictEqual(sent.plan, null, "no plan should be emailed");
+    await fresh.context().close();
+  });
+
+  await test("a plan form with the honeypot filled in sends nothing but says thanks", async () => {
+    sent.formspree = null; sent.plan = null;
+    const fresh = await openCalculator();
+    await fillPlanForm(fresh);
+    await fresh.evaluate(() => { document.querySelector("[data-calc-form] [name=_gotcha]").value = "spam"; });
+    await fresh.waitForFunction(() => performance.now() > 3000);
+    await fresh.click("[data-calc-submit]");
+    await fresh.locator("[data-calc-download]").waitFor({ state: "visible" });
+    assert.strictEqual(sent.formspree, null, "nothing should go to Formspree");
+    assert.strictEqual(sent.plan, null, "no plan should be emailed");
+    await fresh.context().close();
+  });
+
+  await test("the honeypot is off screen, out of the tab order and hidden from screen readers", async () => {
+    // A fresh page: on the one above, the form has been sent and is hidden.
+    const fresh = await openCalculator();
+    const hp = fresh.locator("[data-calc-form] [name=_gotcha]");
+    assert.strictEqual(await hp.getAttribute("type"), "text");
+    assert.strictEqual(await hp.getAttribute("tabindex"), "-1");
+    assert.strictEqual(await hp.getAttribute("autocomplete"), "off");
+    assert.strictEqual(await hp.getAttribute("aria-hidden"), "true");
+    const box = await hp.boundingBox();
+    assert.ok(box && box.x + box.width < 0, "it should sit off screen");
+    await fresh.context().close();
+  });
+
+  // The contact page's enquiry form: the same two checks, and a real enquiry still goes.
+  async function openContact() {
+    const context = await browser.newContext();
+    const contact = { body: null };
+    await context.route("**/*", (route) => {
+      const url = route.request().url();
+      if (url.startsWith(base)) return route.continue();
+      if (url.includes("formspree.io")) {
+        contact.body = route.request().postDataBuffer().toString();
+        return route.fulfill({ status: 200, contentType: "application/json", body: '{"ok":true}' });
+      }
+      return route.abort();
+    });
+    const p = await context.newPage();
+    p.on("pageerror", (e) => errors.push(e.message));
+    await p.goto(`${base}/contact/`);
+    await p.fill("#name", "Test Person");
+    await p.fill("#email", "test@example.com");
+    await p.fill("#message", "Hello");
+    await p.check("#contact-form [name=consent]");
+    return { p, contact };
+  }
+
+  await test("a contact form sent within 3 seconds of loading sends nothing but says thanks", async () => {
+    const { p, contact } = await openContact();
+    assert.ok(await p.evaluate(() => performance.now() < 3000), "the test itself took too long to fill the form");
+    await p.click("#submit-btn");
+    await p.locator("#form-success").waitFor({ state: "visible" });
+    assert.strictEqual(contact.body, null, "nothing should go to Formspree");
+    await p.context().close();
+  });
+
+  await test("a contact form with the honeypot filled in sends nothing but says thanks", async () => {
+    const { p, contact } = await openContact();
+    await p.evaluate(() => { document.querySelector("#contact-form [name=_gotcha]").value = "spam"; });
+    await p.waitForFunction(() => performance.now() > 3000);
+    await p.click("#submit-btn");
+    await p.locator("#form-success").waitFor({ state: "visible" });
+    assert.strictEqual(contact.body, null, "nothing should go to Formspree");
+    await p.context().close();
+  });
+
+  await test("a real contact enquiry still goes to Formspree, with an empty honeypot", async () => {
+    const { p, contact } = await openContact();
+    await p.selectOption("#service", { index: 1 });
+    await p.selectOption("#heard", { index: 1 });
+    await p.waitForFunction(() => performance.now() > 3000);
+    await p.click("#submit-btn");
+    await p.locator("#form-success").waitFor({ state: "visible" });
+    assert.ok(contact.body, "the enquiry should be sent");
+    const field = (name) => (contact.body.match(new RegExp(`name="${name}"\\r\\n\\r\\n([^\\r]*)`)) || [])[1];
+    assert.strictEqual(field("name"), "Test Person");
+    assert.ok(field("service"), "the service answer should be sent");
+    assert.ok(field("heard_about"), "the heard-about answer should be sent");
+    assert.strictEqual(field("_gotcha"), "", "the honeypot should be sent empty");
+    await p.context().close();
   });
 
   await test("no script errors on the page", async () => {
