@@ -8,5 +8,15 @@ pageTitle: "Counselling"
 {%- set sectionsShown = ["hero", "about", "services", "workplace", "approach", "process"] -%}
 {% include "page-sections.njk" %}
 
+{#- Closing call to action, after The Process (which is on stone, so this is on white).
+    Same design as the block pages' closing section; empty all its fields to remove it. -#}
+{%- set closing = counsellingPage.closing or {} -%}
+{%- if closing.heading or closing.text or closing.buttonLabel %}
+{%- set bg = "bg-white" -%}
+{%- set cta = { heading: closing.heading, text: closing.text, buttonLabel: closing.buttonLabel,
+               buttonIcon: closing.buttonIcon or "message-circle", buttonHref: links.contact } %}
+{% include "closing-cta.njk" %}
+{%- endif %}
+
 
 {% include "site-footer.njk" %}

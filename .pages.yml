@@ -1919,3 +1919,66 @@ content:
           - name: description
             label: Step description
             type: text
+  - name: counselling-closing
+    label: 'Counselling: Get in touch (end of page)'
+    description: The section at the end of the page with a button to the contact page. Empty all its fields to remove it.
+    type: file
+    path: src/content/counselling/closing.json
+    format: json
+    fields:
+      - name: heading
+        label: Heading
+        type: string
+      - name: text
+        label: Text
+        type: text
+      - name: buttonLabel
+        label: Button text
+        description: The button goes to the contact page. Leave empty to remove the button.
+        type: string
+      - name: buttonIcon
+        label: Button icon
+        description: The small symbol on the button.
+        type: select
+        options:
+          values:
+            - heart-handshake
+            - users
+            - megaphone
+            - user
+            - target
+            - infinity
+            - presentation
+            - briefcase
+            - message-circle
+            - brain
+            - shield
+            - clock
+            - layers
+            - monitor
+            - calendar
+            - mail
+            - award
+            - map-pin
+            - check
+            - leaf
+            - book-open
+            - mic
+            - music
+            - video
+            - headphones
+            - shopping-bag
+            - image
+            - activity
+            - compass
+            - sun
+            - graduation-cap
+            - handshake
+            - lightbulb
+            - sparkles
+            - phone
+            - quote
+            - gift
+            - package
+            - shirt
+            - coffee

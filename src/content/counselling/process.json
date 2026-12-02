@@ -1,19 +1,19 @@
 {
   "eyebrow": "Getting Started",
   "heading": "The Process",
-  "intro": "What happens from your first message to your first session.",
+  "intro": "How counselling gets set up for your staff.",
   "steps": [
     {
       "title": "Initial Enquiry",
-      "description": "Fill in the contact form or send me an email. Everything you send is kept confidential, and I'll get back to you as soon as I can."
+      "description": "Fill in the contact form or send me an email with a bit about your organisation. Everything you share is kept confidential, and I'll get back to you as soon as I can."
     },
     {
       "title": "Free Consultation",
-      "description": "We'll start with a free 20-minute call, so you can ask questions and we can see whether I'm the right therapist for you."
+      "description": "We'll have a free call to talk about what your staff need, how referrals would work and whether I'm the right fit for you."
     },
     {
-      "title": "Begin Treatment",
-      "description": "We'll book sessions at times that suit you. Together we'll agree what you want from therapy and check in regularly on how it's going."
+      "title": "Counselling Begins",
+      "description": "Once we've agreed how it will work, your staff can start sessions, on site or online. I'll check in with you regularly on how the service is going, without sharing anything from sessions."
     }
   ]
 }

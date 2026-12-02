@@ -369,31 +369,7 @@
 {#- The whole closing section is optional: empty its four fields and the page simply
     ends with whatever came before. -#}
 {%- if pageContent.ctaHeading or pageContent.ctaText or pageContent.ctaButtonLabel or pageContent.ctaBackLabel %}
-<section class="{{ bg }} py-20">
-  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-    {% if pageContent.ctaHeading %}
-    <h2 class="font-serif text-forest text-3xl mb-4">{{ pageContent.ctaHeading }}</h2>
-    {% endif %}
-    {% if pageContent.ctaText %}
-    <p class="text-gray-600 leading-relaxed max-w-2xl mx-auto mb-8">{{ pageContent.ctaText | lines }}</p>
-    {% endif %}
-
-    {%- if pageContent.ctaButtonLabel or pageContent.ctaBackLabel %}
-    <div class="flex flex-wrap gap-4 justify-center">
-      {%- if pageContent.ctaButtonLabel %}
-      <a href="{{ pageContent.ctaButtonHref }}" class="inline-flex items-center gap-2 bg-forest text-white font-medium px-6 py-3 rounded-full hover:bg-sage transition-colors">
-        <i data-lucide="{{ pageContent.ctaButtonIcon }}" class="w-4 h-4"></i>
-        {{ pageContent.ctaButtonLabel }}
-      </a>
-      {%- endif %}
-      {%- if pageContent.ctaBackLabel %}
-      <a href="/" class="inline-flex items-center gap-2 border border-forest text-forest font-medium px-6 py-3 rounded-full hover:bg-forest hover:text-white transition-colors">
-        <i data-lucide="arrow-left" class="w-4 h-4"></i>
-        {{ pageContent.ctaBackLabel }}
-      </a>
-      {%- endif %}
-    </div>
-    {%- endif %}
-  </div>
-</section>
+{%- set cta = { heading: pageContent.ctaHeading, text: pageContent.ctaText, buttonLabel: pageContent.ctaButtonLabel,
+               buttonIcon: pageContent.ctaButtonIcon, buttonHref: pageContent.ctaButtonHref, backLabel: pageContent.ctaBackLabel } %}
+{% include "closing-cta.njk" %}
 {%- endif %}
