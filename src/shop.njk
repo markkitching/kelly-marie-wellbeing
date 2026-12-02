@@ -200,4 +200,10 @@ eleventyComputed:
 </section>
 {%- endif %}
 
+{#- Product structured data for Google and AI search tools, built in _data/shopPage.js
+    from Page: Shop. Not shown on the page; left out while the page is unpublished. -#}
+{%- if shop.published and shop.productSchema %}
+<script type="application/ld+json">{{ shop.productSchema | dump | replace("<", "\\u003c") | safe }}</script>
+{%- endif %}
+
 {% include "site-footer.njk" %}
