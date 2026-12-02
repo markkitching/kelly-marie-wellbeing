@@ -161,6 +161,41 @@ function merge(existing, incoming, field = "spotify", alsoKnown = []) {
   return { episodes: [...added, ...kept], added: added.length };
 }
 
+// ── Fetching, with a few retries ─────────────────────────────────────────────
+
+const RETRIES = Number(process.env.FETCH_RETRIES || 3);
+const RETRY_PAUSE_MS = Number(process.env.FETCH_RETRY_PAUSE_MS || 5000);
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+// Node's fetch reports every network-level failure as the bare message "fetch failed"
+// and keeps the real reason (ECONNRESET, ENOTFOUND, a timeout…) on error.cause.
+function describeFetchError(error) {
+  const cause = error && error.cause;
+  if (!cause) return String((error && error.message) || error);
+  const detail = [cause.code, cause.message].filter(Boolean).join(" ");
+  return `${error.message}: ${detail || String(cause)}`;
+}
+
+// A request that never gets an answer (connection reset, DNS, timeout) or that comes back
+// 429/5xx is tried again after a pause. Anything else, a 404 included, is returned as is
+// for the caller to judge. If every attempt fails, the error names the real cause.
+async function fetchWithRetry(url, options = {}) {
+  let last = "";
+  for (let attempt = 1; attempt <= RETRIES; attempt++) {
+    try {
+      const response = await fetch(url, { signal: AbortSignal.timeout(20000), ...options });
+      if (response.status !== 429 && response.status < 500) return response;
+      last = `HTTP ${response.status}`;
+    } catch (error) {
+      last = describeFetchError(error);
+    }
+    const host = new URL(url).host;
+    console.warn(`attempt ${attempt}/${RETRIES} to reach ${host} failed (${last})`);
+    if (attempt < RETRIES) await sleep(RETRY_PAUSE_MS * attempt);
+  }
+  throw new Error(`Could not reach ${new URL(url).host} after ${RETRIES} tries (${last}).`);
+}
+
 // ── YouTube ──────────────────────────────────────────────────────────────────
 
 // Titles and descriptions arrive XML- or HTML-escaped from both the feed and the API.
@@ -207,7 +242,7 @@ async function resolveChannelId(channel = CHANNEL) {
   if (!value) throw new Error("No channel set. Put the @handle or UC… id in YOUTUBE_CHANNEL.");
 
   const url = channelUrlFor(value);
-  const response = await fetch(url, {
+  const response = await fetchWithRetry(url, {
     // Without a browser-ish agent YouTube sometimes serves a consent interstitial.
     headers: { "User-Agent": "Mozilla/5.0 (compatible; kelly-marie-site-sync/1.0)", "Accept-Language": "en-GB,en" },
   });
@@ -267,7 +302,7 @@ function parseYouTubeFeed(xml) {
 
 async function fetchYouTubeFeed() {
   const channelId = await resolveChannelId();
-  const feed = (query) => fetch(`https://www.youtube.com/feeds/videos.xml?${query}`);
+  const feed = (query) => fetchWithRetry(`https://www.youtube.com/feeds/videos.xml?${query}`);
 
   let response = await feed(`playlist_id=${encodeURIComponent(longFormPlaylist(channelId))}`);
   if (response.status === 404) {
@@ -294,7 +329,7 @@ async function fetchYouTubeApi() {
   while (episodes.length < LIMIT) {
     const listUrl = `https://www.googleapis.com/youtube/v3/playlistItems?part=snippet&playlistId=${uploads}` +
       `&maxResults=${Math.min(50, LIMIT - episodes.length)}&key=${key}` + (pageToken ? `&pageToken=${pageToken}` : "");
-    const listResponse = await fetch(listUrl);
+    const listResponse = await fetchWithRetry(listUrl);
     if (listResponse.status === 404) throw new Error(`YouTube has no long-form uploads playlist (${uploads}) for this channel. Use --source youtube-rss, which can filter Shorts without it.`);
     if (!listResponse.ok) throw new Error(`YouTube returned ${listResponse.status} listing uploads. Check YOUTUBE_API_KEY and that the YouTube Data API v3 is enabled.`);
     const body = await listResponse.json();
