@@ -758,6 +758,15 @@ card 4242 4242 4242 4242, any future date and any CVC, then swap in the live lin
   empty one is read as decorative (`alt=""`). The homepage team-tile faces are decorative
   on purpose.
 
+### Google Search Console verification — KEEP
+
+`static/google53e3532aec3175ff.html` is Google Search Console's verification file. It is
+copied byte for byte to the site root (`.eleventy.js`) and served at exactly
+`https://kellymariewellbeing.com/google53e3532aec3175ff.html`. Cloudflare Pages normally
+redirects `x.html` to `x`, so a rule in `src/_redirects` serves it at its `.html` address
+with a 200 instead. It lives outside `src/`, so it is never a page or in the sitemap.
+**Don't delete the file or the rule**: either un-verifies the site in Search Console.
+
 ### Fonts, icons and the share image
 
 - **Fonts** (Playfair Display, Inter) are served from `src/fonts/`, not Google, so visitors'
