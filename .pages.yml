@@ -1307,7 +1307,7 @@ content:
       - name: audioArtwork
         label: Artwork for audio-only episodes
         type: image
-        description: The podcast logo. Also shown on the homepage's Podcast tile, unless that tile has a picture of its own.
+        description: The podcast logo, shown where a video still would be. Use a wide (16:9) version. Also used on the homepage's Podcast tile if that tile has no picture of its own.
       - name: audioArtworkAlt
         label: Artwork description
         type: string
