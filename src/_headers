@@ -1,0 +1,9 @@
+# Cloudflare Pages response headers (https://developers.cloudflare.com/pages/configuration/headers/).
+# The project's own *.pages.dev addresses serve a full copy of the site, so they ask
+# search engines not to list it; only kellymariewellbeing.com should appear in Google.
+# Preview deployments get this from Cloudflare already; the rules cover them anyway.
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex

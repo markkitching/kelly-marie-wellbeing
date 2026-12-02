@@ -1,0 +1,16 @@
+---
+permalink: /sitemap.xml
+eleventyExcludeFromCollections: true
+---
+{#- Every public page, built from the site's own pages each time the site is published,
+    so new pages appear and removed ones disappear without editing anything. Pages that
+    ask search engines not to list them (noindex: the 404 page, an unpublished shop,
+    the Terms before anything is on sale) are left out. -#}
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{%- for item in collections.all | sort(false, false, "url") %}
+{%- if item.url and item.url.endsWith("/") and not item.data.noindex %}
+  <url><loc>{{ links.site }}{{ item.url }}</loc></url>
+{%- endif %}
+{%- endfor %}
+</urlset>

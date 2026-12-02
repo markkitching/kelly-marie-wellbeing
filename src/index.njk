@@ -148,7 +148,7 @@ homePage: true
       <div class="tile-row small">
         {%- if homeTiles.podcast %}
         <a class="tile tile-pod" href="{{ homeTiles.podcast.href }}">
-          {%- if homeTiles.podcast.image %}<div class="tile-pic"><img src="{{ homeTiles.podcast.image }}" alt="" /></div>{% endif %}
+          {%- if homeTiles.podcast.image %}<div class="tile-pic"><img src="{{ homeTiles.podcast.image }}" alt="{{ homeTiles.podcast.imageAlt }}" /></div>{% endif %}
           <h3>{{ home.podcastHeading }}</h3>
           {%- if home.podcastText %}<p>{{ home.podcastText | lines }}</p>{% endif %}
           <span class="go"><span><i data-lucide="arrow-right" class="w-4 h-4"></i></span>{{ home.podcastLink or "Find out more" }}</span>
@@ -156,7 +156,7 @@ homePage: true
         {%- endif %}
         {%- if homeTiles.shop %}
         <a class="tile tile-shop" href="{{ homeTiles.shop.href }}">
-          {%- if homeTiles.shop.image %}<div class="tile-pic"><img src="{{ homeTiles.shop.image }}" alt="" /></div>{% endif %}
+          {%- if homeTiles.shop.image %}<div class="tile-pic"><img src="{{ homeTiles.shop.image }}" alt="{{ homeTiles.shop.imageAlt }}" /></div>{% endif %}
           <h3>{{ home.shopHeading }}</h3>
           {%- if home.shopText %}<p>{{ home.shopText | lines }}</p>{% endif %}
           <span class="go"><span><i data-lucide="arrow-right" class="w-4 h-4"></i></span>{{ home.shopLink or "Find out more" }}</span>
@@ -165,6 +165,7 @@ homePage: true
         {%- if homeTiles.team %}
         <a class="tile tile-team" href="{{ homeTiles.team.href }}">
           {%- if homeTiles.team.faces.length %}
+          {#- Decorative on purpose (alt=""): the tile's heading and link already say it's the team. -#}
           <div class="tile-pic tile-faces">{% for person in homeTiles.team.faces %}<img src="{{ person.image }}" alt="" />{% endfor %}</div>
           {%- endif %}
           <h3>{{ home.teamHeading }}</h3>

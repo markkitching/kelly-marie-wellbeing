@@ -20,6 +20,10 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ "src/fonts": "fonts" });
   // The stylesheet built by `npm run css` from styles/tailwind.css.
   eleventyConfig.addPassthroughCopy({ "src/css": "css" });
+  // Served as-is from the site's root: robots.txt (with the sitemap's address; Cloudflare
+  // adds its managed rules on the live site) and _headers (Cloudflare Pages headers).
+  eleventyConfig.addPassthroughCopy({ "src/robots.txt": "robots.txt" });
+  eleventyConfig.addPassthroughCopy({ "src/_headers": "_headers" });
 
   // Renders a multi-line CMS field with its line breaks intact.
   //

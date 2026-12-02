@@ -155,7 +155,9 @@ def build(slug, title):
             + sub("role", "Role", "string")
             + sub("credentials", "Credentials (optional)", "string")
             + sub("bio", "Short biography", "text")
-            + sub("image", "Photo", "image"), summary="{name}")
+            + sub("image", "Photo", "image")
+            + sub("imageAlt", "Photo description", "string",
+                  description="Read aloud to people using screen readers, and used by search engines. Describe who or what the photo shows."), summary="{name}")
 
     if "quote" in blocks:
         body += f("quote", "Quote (optional — shown on the dark band)", "text")

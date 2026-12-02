@@ -43,9 +43,11 @@ module.exports = () => {
     }),
     podcast: tile("podcast", {
       image: clean(home.podcastImage) || podcast.audioArtwork || "",
+      imageAlt: clean(home.podcastImageAlt),
     }),
     shop: tile("shop", {
       image: clean(home.shopImage) || (shopPage().images[0] || {}).src || "",
+      imageAlt: clean(home.shopImageAlt),
     }),
     team: tile("meet-the-team", {
       faces: (team.people || []).filter((person) => person.image).slice(0, 3),

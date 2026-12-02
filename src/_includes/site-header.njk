@@ -13,6 +13,11 @@
   {%- set ownDescriptions = content.site.descriptions or {} -%}
   {%- set pageDescription = (ownDescriptions[descriptionKey] if descriptionKey else "") or pageDescription or content.site.description -%}
   <meta name="description" content="{{ pageDescription }}" />
+  {#- Always the main address, never a *.pages.dev preview, with the trailing slash every
+      page's address already has. Not on the 404 page, which isn't a real address. -#}
+  {%- if page.url and page.url.endsWith("/") %}
+  <link rel="canonical" href="{{ links.site }}{{ page.url }}" />
+  {%- endif %}
 
   <!-- Link previews on social media. A page can set pageDescription to be described in
        its own words; the rest use the site-wide description. -->
@@ -267,7 +272,7 @@
         <!-- Logo -->
         <a href="/" class="flex items-center gap-2.5 min-w-0">
           {% if content.header.logoImage %}
-          <img src="{{ content.header.logoImage }}" alt="" width="38" height="38" class="w-[38px] h-[38px] object-contain flex-shrink-0" />
+          <img src="{{ content.header.logoImage }}" alt="{{ content.header.logoImageAlt }}" width="38" height="38" class="w-[38px] h-[38px] object-contain flex-shrink-0" />
           {% else %}
           <span class="w-8 h-8 rounded-full bg-forest flex items-center justify-center flex-shrink-0">
             <i data-lucide="{{ content.header.logoIcon }}" class="text-sage-light w-4 h-4"></i>

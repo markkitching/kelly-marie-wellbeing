@@ -283,7 +283,7 @@
       <div class="bg-white rounded-lg border border-gray-100 overflow-hidden flex flex-col">
         <div class="aspect-[4/5] overflow-hidden photo-placeholder flex items-center justify-center">
           {% if person.image %}
-          <img src="{{ person.image }}" alt="{{ person.name }}" class="w-full h-full object-cover object-top" />
+          <img src="{{ person.image }}" alt="{{ person.imageAlt or person.name }}" class="w-full h-full object-cover object-top" />
           {% else %}
           <i data-lucide="user" class="w-12 h-12 text-sage/40"></i>
           {% endif %}

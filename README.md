@@ -738,6 +738,26 @@ It replaced the old Merchandise page (the `/merchandise/` address no longer exis
 Test first in Stripe's **test mode** (links start `https://buy.stripe.com/test_`) with the
 card 4242 4242 4242 4242, any future date and any CVC, then swap in the live links.
 
+### Search engines: sitemap, robots.txt, canonicals, previews
+
+- **`/sitemap.xml`** (`src/sitemap.njk`) lists every page whose address ends in `/` and
+  that isn't `noindex`, built from the site's own pages on every publish, so pages added
+  or removed (or a shop switched to draft) update it automatically. `holding.njk` sets
+  `addAllPagesToCollections` so each generated page (Podcast, Meet the Team, Training)
+  is included.
+- **`robots.txt`** (`src/robots.txt`) only adds the `Sitemap:` line. On the live site
+  Cloudflare's managed robots.txt adds its own rules above it.
+- **Canonical tag** on every page: `https://kellymariewellbeing.com` + the page's address
+  (always the main domain, never a preview). Not on the 404 page.
+- **`_headers`** (`src/_headers`) sends `X-Robots-Tag: noindex` on the project's
+  `*.pages.dev` addresses, including the production one, so Google only lists
+  kellymariewellbeing.com.
+- **Titles and descriptions** are under **Page settings**; the homepage's structured data
+  (`ProfessionalService`) is built in `site-header.njk`.
+- **Image descriptions (alt text)** are a field next to each picture in the editor. An
+  empty one is read as decorative (`alt=""`). The homepage team-tile faces are decorative
+  on purpose.
+
 ### Fonts, icons and the share image
 
 - **Fonts** (Playfair Display, Inter) are served from `src/fonts/`, not Google, so visitors'
