@@ -128,12 +128,27 @@
     const successMsg = document.getElementById('form-success');
     const errorMsg   = document.getElementById('form-error');
 
+    const showSent = () => {
+      form.reset();
+      successMsg.classList.remove('hidden');
+      errorMsg.classList.add('hidden');
+      submitBtn.style.display = 'none';
+    };
+
     if (form) form.addEventListener('submit', async (e) => {
       e.preventDefault();
 
       if (form.action.includes('YOUR_FORM_ID')) {
         errorMsg.classList.remove('hidden');
         errorMsg.querySelector('p').textContent = 'Contact form not yet configured — see README.';
+        return;
+      }
+
+      // Spam check: sent within 3 seconds of the page loading, or with the hidden
+      // honeypot field filled in, it's a bot. Nothing is sent, but it gets the normal
+      // "received" message so it learns nothing. (The calculator's form does the same.)
+      if (performance.now() < 3000 || (form.elements._gotcha && form.elements._gotcha.value)) {
+        showSent();
         return;
       }
 
@@ -148,10 +163,7 @@
         });
 
         if (res.ok) {
-          form.reset();
-          successMsg.classList.remove('hidden');
-          errorMsg.classList.add('hidden');
-          submitBtn.style.display = 'none';
+          showSent();
         } else {
           throw new Error('Server error');
         }

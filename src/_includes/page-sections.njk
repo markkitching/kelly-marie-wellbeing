@@ -459,6 +459,10 @@
             <p class="text-gray-600 text-xs mt-1">Please try again or email us directly.</p>
           </div>
 
+          {#- Formspree's honeypot: people never see it, bots fill it in, and Formspree drops
+              anything that has it filled. Hidden by .hp-field (styles/tailwind.css); last
+              in the form so it can't shift the spacing. -#}
+          <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="hp-field" aria-hidden="true" />
         </form>
       </div>
     </div>
