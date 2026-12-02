@@ -588,8 +588,12 @@ sections:
       - name: email
         label: Email address
         type: string
+      - name: availabilityLabel
+        label: Response time — label
+        description: The small heading under Email, e.g. "Response time".
+        type: string
       - name: availability
-        label: Availability message
+        label: Response time — text
         type: text
       - name: confidentialityTitle
         label: Confidentiality box — title
@@ -599,6 +603,18 @@ sections:
         type: text
       - name: serviceOptions
         label: Service of interest — dropdown options
+        description: The choices offered in the enquiry form. Drag to reorder; delete them all to remove the dropdown.
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{label}'
+        fields:
+          - name: label
+            label: Option
+            type: string
+      - name: heardOptions
+        label: How did you hear about us? — dropdown options
         description: The choices offered in the enquiry form. Drag to reorder; delete them all to remove the dropdown.
         type: object
         list:
