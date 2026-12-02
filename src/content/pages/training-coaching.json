@@ -7,14 +7,14 @@
   "cardsTitle": "What We Deliver",
   "cards": [
     {
-      "icon": "presentation",
-      "title": "Wellbeing Services Training",
-      "description": "Foundational training for whole organisations and teams. We cover what good wellbeing services look like, and how to understand what your staff need and encourage them to use the support available."
-    },
-    {
       "icon": "briefcase",
       "title": "Training for Managers & HR",
       "description": "For anyone who manages or supports people. We'll cover supportive conversations, reasonable adjustments, return-to-work procedures, signposting and how to tell when someone is struggling at work."
+    },
+    {
+      "icon": "presentation",
+      "title": "Wellbeing Services Training",
+      "description": "Foundational training for whole organisations and teams. We cover what good wellbeing services look like, and how to understand what your staff need and encourage them to use the support available."
     },
     {
       "icon": "message-circle",
