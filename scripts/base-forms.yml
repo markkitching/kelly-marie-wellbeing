@@ -657,3 +657,19 @@ content:
         label: Delivery cost for search engines (£)
         description: UK delivery cost given to Google, for every pack. 0 means free delivery. Not shown on the page; the line under the packs is what visitors see.
         type: number
+      - name: handlingDaysMin
+        label: Days to dispatch, for search engines — from
+        description: The fewest working days between an order and posting it, given to Google for every pack. Not shown on the page.
+        type: number
+      - name: handlingDaysMax
+        label: Days to dispatch, for search engines — up to
+        description: The most working days between an order and posting it.
+        type: number
+      - name: transitDaysMin
+        label: Days in the post, for search engines — from
+        description: The fewest days the post takes to arrive, given to Google for every pack. Not shown on the page.
+        type: number
+      - name: transitDaysMax
+        label: Days in the post, for search engines — up to
+        description: The most days the post takes to arrive.
+        type: number
