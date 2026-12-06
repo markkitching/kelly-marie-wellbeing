@@ -91,5 +91,9 @@
   ],
   "productName": "Workplace Mental Health Leaflet Pack",
   "productDescription": "A set of 15 printed A5 mental health sheets for the workplace: 8 \"Explained\" guides and 7 \"What Helps\" sheets, with your own support contacts printed on each \"What Helps\" sheet. Thick 225gsm matte card, with Samaritans and emergency numbers on every sheet.",
-  "deliveryPrice": 0
+  "deliveryPrice": 0,
+  "handlingDaysMin": 0,
+  "handlingDaysMax": 5,
+  "transitDaysMin": 1,
+  "transitDaysMax": 3
 }

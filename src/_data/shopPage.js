@@ -32,6 +32,23 @@ function productSchema(raw, packs) {
   const name = clean(raw.productName);
   if (!name || !packs.length) return null;
   const delivery = num(raw.deliveryPrice) ?? 0;
+  // Days to dispatch and days in the post, from the shop settings in Page: Shop. Each
+  // range is kept the right way round, so a slip in the CMS can't give Google max < min.
+  const days = (min, max, fallbackMin, fallbackMax) => {
+    const a = num(min) ?? fallbackMin;
+    const b = num(max) ?? fallbackMax;
+    return {
+      "@type": "QuantitativeValue",
+      minValue: Math.max(0, Math.min(a, b)),
+      maxValue: Math.max(0, a, b),
+      unitCode: "DAY",
+    };
+  };
+  const deliveryTime = {
+    "@type": "ShippingDeliveryTime",
+    handlingTime: days(raw.handlingDaysMin, raw.handlingDaysMax, 0, 5),
+    transitTime: days(raw.transitDaysMin, raw.transitDaysMax, 1, 3),
+  };
   const image = absolute(clean(raw.image1));
   return {
     "@context": "https://schema.org",
@@ -52,6 +69,14 @@ function productSchema(raw, packs) {
         "@type": "OfferShippingDetails",
         shippingRate: { "@type": "MonetaryAmount", value: delivery, currency: "GBP" },
         shippingDestination: { "@type": "DefinedRegion", addressCountry: "GB" },
+        deliveryTime,
+      },
+      // Every pack is printed with the buyer's own contacts, so it can't be returned
+      // (Terms of Sale: "Cancelling and returns").
+      hasMerchantReturnPolicy: {
+        "@type": "MerchantReturnPolicy",
+        applicableCountry: "GB",
+        returnPolicyCategory: "https://schema.org/MerchantReturnNotPermitted",
       },
     })),
   };
