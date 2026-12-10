@@ -46,6 +46,12 @@
       <i data-lucide="badge-check" class="w-[18px] h-[18px] flex-shrink-0 text-sage" aria-hidden="true"></i>{{ pageContent.proofLine }}
     </span></p>
     {% endif %}
+    {#- Where the business is based and works, as a quiet line with a pin. -#}
+    {% if pageContent.locationLine %}
+    <p class="mt-4"><span class="inline-flex items-start gap-1.5 text-left text-sm text-gray-600 leading-snug">
+      <i data-lucide="map-pin" class="w-4 h-4 flex-shrink-0 text-sage mt-px" aria-hidden="true"></i>{{ pageContent.locationLine }}
+    </span></p>
+    {% endif %}
     {% if pageContent.links | length %}
     <div class="mt-8">
       {% if pageContent.linksTitle %}

@@ -36,22 +36,9 @@
   <meta name="robots" content="noindex" />
   {%- endif %}
   {%- if homePage %}
-  {#- Who the business is, for Google and AI search tools. The description is
-      "Business description for search engines" under Page settings. -#}
-  {%- set orgLinks = [] -%}
-  {%- for link in content.footer.socialLinks or [] %}{% if link.href %}{% set pushed = orgLinks.push(link.href) %}{% endif %}{% endfor %}
-  {%- set org = {
-    "@context": "https://schema.org",
-    "@type": "ProfessionalService",
-    "@id": links.site + "/#organization",
-    "name": content.header.logoLine1 + " " + content.header.logoLine2,
-    "url": links.site + "/",
-    "logo": links.site + (content.header.logoImage or "/images/share-image.jpg"),
-    "image": links.site + "/images/share-image.jpg",
-    "email": content.contact.email,
-    "description": content.site.organisationDescription or content.site.description,
-    "sameAs": orgLinks
-  } -%}
+  {#- Who the business is, for Google and AI search tools: built in _data/organisation.js
+      from Header, Footer, Contact page and Page settings (description, location, areas). -#}
+  {%- set org = organisation -%}
   <script type="application/ld+json">{{ org | dump | replace("<", "\\u003c") | safe }}</script>
   {%- endif %}
 

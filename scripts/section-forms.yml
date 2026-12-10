@@ -32,6 +32,10 @@ sections:
       - name: paragraph2
         label: Intro paragraph 2
         type: text
+      - name: locationLine
+        label: Location line (optional)
+        description: A short line under intro paragraph 2 saying where you're based and where you work, e.g. Based in Leeds… Leave empty to hide it.
+        type: string
       - name: primaryButton
         label: Main button text
         type: string

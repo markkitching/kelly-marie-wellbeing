@@ -75,6 +75,48 @@ content:
         label: Business description for search engines
         description: One or two sentences about Kelly Marie Wellbeing, given to Google and AI search tools as structured data. Not shown on the page.
         type: text
+      - name: location
+        label: Where the business is based, for search engines
+        description: Town and region only, no street address. Given to Google and AI search tools; not shown on the page.
+        type: object
+        fields:
+          - name: city
+            label: Town or city
+            type: string
+          - name: region
+            label: County or region
+            type: string
+          - name: country
+            label: Country code
+            description: Two letters, e.g. GB.
+            type: string
+      - name: areaServed
+        label: Areas you work in, for search engines
+        description: Where you deliver training and counselling, given to Google and AI search tools. Not shown on the page. Drag to reorder.
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{name}'
+        fields:
+          - name: name
+            label: Place
+            type: string
+          - name: type
+            label: Kind of place
+            type: select
+            options:
+              values:
+                - value: City
+                  label: Town or city
+                - value: AdministrativeArea
+                  label: County or region
+                - value: Country
+                  label: Country
+      - name: onlineNote
+        label: Online training note, for search engines
+        description: One line telling Google and AI search tools that training is also available online. Not shown on the page.
+        type: string
       - name: formspreeEndpoint
         label: Contact form address (Formspree)
         type: string
@@ -740,6 +782,10 @@ content:
       - name: paragraph2
         label: Intro paragraph 2
         type: text
+      - name: locationLine
+        label: Location line (optional)
+        description: A short line under intro paragraph 2 saying where you're based and where you work, e.g. Based in Leeds… Leave empty to hide it.
+        type: string
       - name: primaryButton
         label: Main button text
         type: string
@@ -1068,6 +1114,10 @@ content:
         label: Credibility line (optional)
         type: string
         description: A short, small badge under the intro paragraph, e.g. who delivers the work. Leave empty to hide it.
+      - name: locationLine
+        label: Location line (optional)
+        type: string
+        description: A short line under the intro saying where you're based and where you work. Leave empty to hide it.
       - name: body
         label: Main text (press Enter for new lines)
         type: text
@@ -1275,6 +1325,10 @@ content:
         label: Credibility line (optional)
         type: string
         description: A short, small badge under the intro paragraph, e.g. who delivers the work. Leave empty to hide it.
+      - name: locationLine
+        label: Location line (optional)
+        type: string
+        description: A short line under the intro saying where you're based and where you work. Leave empty to hide it.
       - name: body
         label: Main text (press Enter for new lines)
         type: text
@@ -1507,6 +1561,10 @@ content:
         label: Credibility line (optional)
         type: string
         description: A short, small badge under the intro paragraph, e.g. who delivers the work. Leave empty to hide it.
+      - name: locationLine
+        label: Location line (optional)
+        type: string
+        description: A short line under the intro saying where you're based and where you work. Leave empty to hide it.
       - name: body
         label: Main text (press Enter for new lines)
         type: text

@@ -29,6 +29,11 @@ class LlmsTxt {
     line();
     if (site.organisationDescription || site.description) line(`> ${clean(site.organisationDescription || site.description)}`);
     line();
+    // Where the business is based and works: the homepage's location line.
+    if (content.hero && content.hero.locationLine) {
+      line(clean(content.hero.locationLine));
+      line();
+    }
 
     // ── Training & Coaching ──
     const training = pages["training-coaching"];
@@ -39,6 +44,7 @@ class LlmsTxt {
       line();
       if (training.intro) line(clean(training.intro));
       if (training.proofLine) line(clean(training.proofLine));
+      if (training.locationLine) line(clean(training.locationLine));
       line();
       for (const card of training.cards || []) {
         if (card.title) line(`- ${clean(card.title)}: ${clean(card.description)}`);
