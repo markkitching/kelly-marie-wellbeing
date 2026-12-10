@@ -79,6 +79,8 @@ def build(slug, title):
     body += f("intro", "Intro paragraph (shown slightly larger)", "text")
     body += f("proofLine", "Credibility line (optional)", "string", extra=
               "        description: A short, small badge under the intro paragraph, e.g. who delivers the work. Leave empty to hide it.\n")
+    body += f("locationLine", "Location line (optional)", "string", extra=
+              "        description: A short line under the intro saying where you're based and where you work. Leave empty to hide it.\n")
     body += f("body", "Main text (press Enter for new lines)", "text")
     body += f("image", "Photo (optional — sits beside the main text)", "image")
     body += ("      - name: mainTextPosition\n"
@@ -212,7 +214,7 @@ STANDALONE_FORMS = ["contact"]
 
 # Individual fields a page doesn't render. The Counselling page's hero has no buttons,
 # so offering somewhere to type their labels would be offering to edit nothing.
-FIELDS_OMITTED = {"counselling": {"hero": {"primaryButton", "primaryButtonIcon", "secondaryButton", "proofLine"}}}
+FIELDS_OMITTED = {"counselling": {"hero": {"primaryButton", "primaryButtonIcon", "secondaryButton", "proofLine", "locationLine"}}}
 
 
 def drop_fields(block, names):
